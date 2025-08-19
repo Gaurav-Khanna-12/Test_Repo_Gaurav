@@ -1,0 +1,103 @@
+<template> 
+<div class="slds-footer footer-layout footer-wrapper">
+    <!-- <div class="slds-grid slds-grid_align-spread ">
+        <img src={footerTopImg} alt="Footer Border Image" />
+    </div> -->
+    <div class="slds-container slds-theme_inverse customColor " style="font-size: 10px;">
+        <div class="slds-grid  slds-align_absolute-center">
+            <!-- <div class="slds-col slds-size_12-of-12 slds-medium_size_12-of-12 slds-small-size_6-of-12	slds-order_1">
+                <ul class="slds-text-align_center">
+                    <li class="slds-list__item">
+                        <a href="https://www.campquality.org.au/kids-guide-to-cancer/about/" target="_blank">{label.about}</a>
+                    </li>
+                    <li class="slds-list__item">
+                        <a href="https://www.campquality.org.au/kids-guide-to-cancer/acknowledgements/" target="_blank">{label.acknowledge}</a>
+                    </li>
+                    <li class="slds-list__item">
+                        <a href="https://apps.apple.com/app/apple-store/id1576849111" target="_blank">{label.downloadApple}</a>
+                    </li>
+                    <li class="slds-list__item">
+                        <a href="https://play.google.com/store/apps/details?id=com.campQuality.kidsGuideToCancer&referrer=utm_source%3Dcampquality.org.au%26utm_medium%3Dwebsite%26anid%3Dadmob" target="_blank">{label.downloadAnroid}</a>
+                    </li>
+                </ul>
+
+               
+            </div> -->
+            <!-- <div class="slds-col slds-size_12-of-12 slds-medium_size_12-of-12 slds-small-size_6-of-12 slds-order_2">
+				<div class="footer__buttons">
+                <a href="https://www.campquality.org.au/how-we-help/register-your-family/" class="btn btnwhite align-self-center">{label.reg}</a>
+                <a href="https://www.campquality.org.au/how-you-can-help/volunteer/" class="btn btnwhite align-self-center">{label.volunteer}</a>
+				</div>
+				<div class="align-center">
+                <a href="https://www.fujitsugeneral.com.au/" target="_blank" class="slds-m-top_medium ">
+                    <img src={fujitsuImage} alt="Fujitsu" width="164" height="78" />
+                </a>
+				</div>
+                <p class="slds-m-top_small" style="font-size: 14px; max-width: 450px; line-height: 30px; margin:auto;">{label.fujitsu}</p>
+                
+                <div class="custom_policyTerms" >
+                        <a href="https://www.campquality.org.au/terms-of-use/" target="_blank" class="custom_termsPolicy" >Terms of Use</a>                   
+                        <a href="https://www.campquality.org.au/privacy-policy/" target="_blank" class="custom_termsPolicy">Privacy Policy</a>            
+                </div>
+                
+            </div> -->
+
+             <div class="custom_policyTerms footer-layout" >
+                         <div class="footer-section contact-info new-section">
+                            <span class="footer-label " style="font-family: Mr Orange;">CONTACT </span>
+                            <a href="tel:+61 1300 662 267" class="large-section" style="margin-left:10px; margin-top:-3px; font-size: 14px;">1300 662 267</a>
+                        </div>
+                            <div class="footer-section social-icons" style="margin-right: 0px !important;" >
+                                <span class="footer-label new-section" style="font-family: Mr Orange; margin-right:10px;">CONNECT WITH US</span>
+                                <div class="icon-group">
+                                    <a href="https://www.facebook.com/CampQualityAU" target="_blank" class="icon-link">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="1.3rem" viewBox="0 0 512 512" class="custom_slds_link" fill="white">
+                                        <!--! Font Awesome Free 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. -->
+                                    <path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z"/></svg>
+                                    </a>                    
+                                    <a href="https://www.instagram.com/camp_quality/" target="_blank" class="icon-link"
+                                    >
+                                        <svg xmlns="http://www.w3.org/2000/svg" height="1.3rem" viewBox="0 0 448 512" class="custom_slds_link" fill="white">
+                                        <path d="M224,202.66A53.34,53.34,0,1,0,277.36,256,53.38,53.38,0,0,0,224,202.66Zm124.71-41a54,54,0,0,0-30.41-30.41c-21-8.29-71-6.43-94.3-6.43s-73.25-1.93-94.31,6.43a54,54,0,0,0-30.41,30.41c-8.28,21-6.43,71.05-6.43,94.33S91,329.26,99.32,350.33a54,54,0,0,0,30.41,30.41c21,8.29,71,6.43,94.31,6.43s73.24,1.93,94.3-6.43a54,54,0,0,0,30.41-30.41c8.35-21,6.43-71.05,6.43-94.33S357.1,182.74,348.75,161.67ZM224,338a82,82,0,1,1,82-82A81.9,81.9,0,0,1,224,338Zm85.38-148.3a19.14,19.14,0,1,1,19.13-19.14A19.1,19.1,0,0,1,309.42,189.74ZM400,32H48A48,48,0,0,0,0,80V432a48,48,0,0,0,48,48H400a48,48,0,0,0,48-48V80A48,48,0,0,0,400,32ZM382.88,322c-1.29,25.63-7.14,48.34-25.85,67s-41.4,24.63-67,25.85c-26.41,1.49-105.59,1.49-132,0-25.63-1.29-48.26-7.15-67-25.85s-24.63-41.42-25.85-67c-1.49-26.42-1.49-105.61,0-132,1.29-25.63,7.07-48.34,25.85-67s41.47-24.56,67-25.78c26.41-1.49,105.59-1.49,132,0,25.63,1.29,48.33,7.15,67,25.85s24.63,41.42,25.85,67.05C384.37,216.44,384.37,295.56,382.88,322Z"/></svg>
+                                    </a>
+                                    <a href="https://www.linkedin.com/company/camp-quality"         class="icon-link"                  target="_blank" >
+                                        <svg xmlns="http://www.w3.org/2000/svg" height="1.3rem" viewBox="0 0 448 512" class="custom_slds_link" fill="white">
+                                        <path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg>
+                                    </a>
+                                    <a href=" https://x.com/Camp_Quality" target="_blank" class="icon-link"  >
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        height="1rem"
+                                        viewBox="0 0 1200 1227"
+                                        fill="white"
+                                        class="custom_slds_link">
+                                        <path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821 0 1226.37H105.866L515.491 750.218 842.672 1226.37H1200L714.163 519.284ZM569.165 687.828L521.697 619.934 144.011 79.694H306.615L611.412 515.685 658.88 583.579 1055.08 1150.3H892.476L569.165 687.828Z"/>
+                                    </svg>
+                                    </a>                
+                                    <a href="https://www.youtube.com/@CampQualityAU" target="_blank" class="icon-link" >  
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="1.3rem" viewBox="0 0 576 512" fill="white" class="custom_slds_link">
+                                        <path d="M549.7 124.1c-6.3-23.6-24.8-42.1-48.4-48.4C456.8 64 288 64 288 64S119.2 64 74.7 75.7C51.1 82 32.6 100.5 26.3 124.1 16.8 168.5 16.8 256 16.8 256s0 87.5 9.5 131.9c6.3 23.6 24.8 42.1 48.4 48.4C119.2 448 288 448 288 448s168.8 0 213.3-11.7c23.6-6.3 42.1-24.8 48.4-48.4 9.5-44.4 9.5-131.9 9.5-131.9s0-87.5-9.5-131.9zM232 334.1V177.9L361.8 256 232 334.1z"/>
+                                    </svg>
+                                    </a>
+                                </div>
+                            </div>
+                    
+                        
+                            <a href="https://www.campquality.org.au" target="_blank" class="custom_termsPolicy new-section" style="font-family: 'Poppins', sans-serif;
+                                ;">www.campquality.org.au</a>   
+                            <div class="footer-terms new-section">
+                            <a href="https://www.campquality.org.au/terms-of-use/" target="_blank" class="custom_termsPolicy " style="font-family: 'Poppins', sans-serif;
+                                ;" >Terms of Use</a>                   
+                            <a href="https://www.campquality.org.au/privacy-policy/" target="_blank" class="custom_termsPolicy " style="font-family: 'Poppins', sans-serif;
+                                ;">Privacy </a> 
+                            </div>           
+                            <ul class= "custom_termsPolicy " style="font-family: 'Poppins', sans-serif;">
+                                <li> <p style="margin-top: 4px !important;"> © Camp Quality {currentYear} &nbsp; &nbsp; ABN: 87 052 097 720</p> </li>
+                            </ul>
+                        
+            </div>
+            
+        </div>
+     
+    </div>
+</div>
+</template>

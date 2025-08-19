@@ -1,0 +1,225 @@
+.dummy{
+	color : black;
+}
+
+/* Set Image  */
+.headerImg {
+  height: 100px;
+  width:  100%;
+}
+
+.head{
+    /* margin-top: 12vw; */
+    background-color: #bfe4f3;
+}
+
+.header {
+    color: rgb(0, 31, 52);
+    text-align: left;
+    margin-bottom: 1vw;
+    padding-left: 8rem;
+    padding-top: 3rem;
+    font-size: 3rem;
+}
+
+.font_orange{
+  font-family: Mr Orange;
+  
+}
+
+.font_popinsLight{
+  font-family: Poppins Light;
+  
+}
+
+
+.download{
+  font-family: Poppins Light;
+  float: left;
+   text-align: center;
+  
+}
+
+.custom_Tex{
+  width: 80%;
+  margin: auto;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.slds-table th {
+  border: 1px solid #d8dde6; /* Light grey border */
+}
+
+
+.slds-table th:last-child {
+  border-right: none; /* Remove last column's extra border */
+}
+.slds-table th:first-child {
+  border-right: none;
+  border-left: none; /* Remove last column's extra border */
+}
+
+
+/* 
+@font-face {
+  font-family: "Poppins Light";
+  src: url('{poppinsLight}') format('TrueType');
+}
+
+@font-face {
+  font-family: "Poppins SemiBold";
+  src: url('{poppinsSemiBold}') format('TrueType');
+}
+@font-face {
+  font-family: "Mr Orange";
+  src: url('{mrOrange}') format('OpenType');
+}  */
+
+.exampleHolder{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: transparent;
+    height: 1110px;
+    width: 100%;
+    z-index: 30;
+}
+.font_poppinsSemiBold{
+  font-family: Poppins SemiBold;
+}
+
+.custom_btn{
+    margin-top: 1vw;
+    margin-bottom: 1vw;
+    /* padding: 0px 15px 0px 15px; */
+    padding-bottom: 10px;
+    padding-top: 10px;
+    text-align: right;
+    width: 80%;
+    margin: auto;
+}
+
+.customTableDesign{
+    width: 80%;
+    margin: auto;
+}
+
+.form_btn{
+  width: max-content;
+  height: max-content;
+  border: 2px solid #001f34;
+  background-color: #001f34;
+  color: white;
+  border-radius: 4px;
+  font-size: 18px;
+  margin: 5px;
+  cursor: pointer;
+}
+
+.custom_cursor{
+  cursor: pointer;
+}
+
+.slds-box{
+  border: none;
+}
+
+table tr{
+  height: 3rem;
+}
+
+.noIncitext{
+  margin: auto;
+    width: 50%;
+}
+
+/* Responsive for tablet device */
+@media (max-width: 1059px){
+
+  table{
+    max-width: 700px;
+  }
+
+  .head{
+   margin-top: 1rem;
+}
+
+.header {   
+    padding-left: 1rem;
+    padding-top: 5rem;
+    font-size: 3rem;
+  }
+
+  .custom_btn{
+         text-align: right;
+    /* margin-left: 65vw; */
+    width: 100%;
+    margin: auto;
+    }
+}
+.form_btn_cancel{
+    width: 7rem;
+    height: 2.5rem;
+    border: 2px solid #ffe600;
+    background-color: #ffe600;
+    color: 001f34;
+    border-radius: 4px;
+    font-size: 18px;
+    margin: 5px;
+}
+.form_btn_save{
+width: 7rem;
+height: 2.5rem;
+border: 2px solid #001f34;
+background-color: #001f34;
+color: white;
+border-radius: 4px;
+font-size: 18px;
+margin: 5px;
+}
+
+
+/* Responsive different device
+@media only screen 
+and (min-device-width : 1060px) and (max-device-width : 1260px) {
+    .custom_btn{
+    width: 100%;
+    margin: auto;
+    }
+} */
+@media only screen and (max-width: 768px) {
+    /* Hide all columns except Incident Date/Time (2nd), Incident Type (3rd), and View (last) */
+    .customTableDesign th:nth-child(1),  /* Incident ID */
+    .customTableDesign th:nth-child(4),  /* Affected Person */
+    .customTableDesign th:nth-child(5),  /* Reporter's Name */
+    .customTableDesign td:nth-child(1),
+    .customTableDesign td:nth-child(4),
+    .customTableDesign td:nth-child(5) {
+        display: none;
+    }
+
+    .customTableDesign thead th,
+    .customTableDesign tbody td {
+        font-size: 14px;
+        padding: 6px;
+    }
+}
+
+/* Responsive for mobile device */
+/* Mobile responsive override for SLDS grid */
+@media (max-width: 768px) {
+  .slds-size_1-of-2 {
+    width: 100% !important;
+  }
+}
+
+
+@media (max-width: 551px){
+  .download{
+    width: 100%;
+    float:none;
+  }
+ 
+}

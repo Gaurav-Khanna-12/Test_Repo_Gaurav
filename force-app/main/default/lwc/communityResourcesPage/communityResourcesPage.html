@@ -1,0 +1,104 @@
+<!-- <template>
+        <div class = "head">
+        <div class="header font_orange">
+            <h1>{label.resources}</h1>
+        </div>
+        <img src={headerLightOrangeImg} class="headerImg" >
+    </div> -->
+    <!-- <div class="update-box"> -->
+        <!-- <lightning-formatted-rich-text value= {content} ></lightning-formatted-rich-text> -->
+   <!-- <div class = "accordian-wrapper" lwc:dom = "manual"></div>
+    </div>
+   <c-site-footer> </c-site-footer>
+</template> -->
+            <template>
+                <div class="head">
+                    <div class="header font_orange">
+                        <h1>{label.resources}</h1>
+                    </div>
+                    <img src={headerLightOrangeImg} class="headerImg">
+                </div>
+            <br/>
+                <div class="slds-m-bottom_medium font_popinsLight">
+            <p>
+                For your convenience, all relevant volunteer documents and policies can easily be accessed here.
+            </p>
+            <p>
+                If you have any problems accessing any documents or if you have any questions, please contact Camp Quality's volunteer team at&nbsp;
+                <a href="mailto:volunteers@campquality.org.au" class="btnDecoration">volunteers@campquality.org.au</a>.
+            </p>
+            <lightning-accordion allow-multiple-sections-open>
+
+            <!--Render Normal (Flat) Pages -->
+            <template for:each={resourceSections} for:item="section">
+                <lightning-accordion-section 
+                    key={section.label}
+                    name={section.label}
+                    label={section.label}>
+                    <lightning-formatted-rich-text value={section.body}></lightning-formatted-rich-text>
+                    </lightning-accordion-section>
+            </template>
+
+            <!-- Nested Accordion under "Additional resources & blurbs" -->
+            <lightning-accordion-section 
+                key={nestedParentLabel}
+                name={nestedParentLabel}
+                label={nestedParentLabel}>
+
+                <!--Nested Accordion Begins Here -->
+                <lightning-accordion allow-multiple-sections-open>
+                    <template for:each={nestedChildren} for:item="child">
+                        <lightning-accordion-section 
+                            key={child.label}
+                            name={child.label}
+                            label={child.label}>
+                            <lightning-formatted-rich-text value={child.body}></lightning-formatted-rich-text>
+                        </lightning-accordion-section>
+                    </template>
+                </lightning-accordion>
+
+            </lightning-accordion-section>
+
+            <!-- Nested Accordion under "Working with Children Checks" -->
+        <lightning-accordion-section 
+            key={nestedParentLabelWWCC}
+            name={nestedParentLabelWWCC}
+            label={nestedParentLabelWWCC}>
+
+            <lightning-accordion allow-multiple-sections-open>
+                <template for:each={nestedChildrenWWCC} for:item="child">
+                    <lightning-accordion-section 
+                        key={child.label}
+                        name={child.label}
+                        label={child.label}>
+                        <lightning-formatted-rich-text value={child.body}></lightning-formatted-rich-text>
+                    </lightning-accordion-section>
+                </template>
+            </lightning-accordion>
+
+        </lightning-accordion-section>
+
+        </lightning-accordion>
+
+        
+    </div>
+
+<!-- -------For a single multi sections------- -->
+
+    <!-- <div class="slds-p-around_medium">
+        <lightning-accordion allow-multiple-sections-open>
+            <template for:each={resourceSections} for:item="section">
+                <lightning-accordion-section 
+                    key={section.label}
+                    name={section.label}
+                    label={section.label}>
+                    <lightning-formatted-rich-text value={section.body}></lightning-formatted-rich-text>
+                </lightning-accordion-section>
+            </template>
+        </lightning-accordion>
+    </div> -->
+
+    
+
+    <c-site-footer></c-site-footer>
+</template>

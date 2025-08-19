@@ -1,0 +1,219 @@
+.alert{
+  color:#f37130;
+	display: block;
+	margin-top:5px;
+
+}
+
+.astrickColor{
+  color: #f37130;
+}
+
+.headerImg {
+  height: 100px;
+  width:  100%;
+}
+/* .slds-modal_prompt p{
+   font-family: Poppins Light;
+} */
+
+.exampleHolder{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: transparent;
+    height: 1110px;
+    width: 100%;
+    z-index: 30;
+}
+
+
+img{
+    width: 100%;
+}
+
+.font_orange{
+    font-family: Mr Orange;
+    font-size: 4rem;
+}
+  
+.font_popinsLight{
+    font-family: Poppins Light;
+}
+  
+.font_poppinsSemiBold{
+    font-family: Poppins SemiBold;
+}
+
+.custom_width{
+    width:60%;
+    margin:auto;
+    padding-top: 1.5vw;
+    /* font-family: cursive,sans-serif; */
+}
+
+.form_input{
+
+    font-size: 1em;
+    border-radius: 4px;
+    border-width: 1px;
+    border-style: solid;
+    display: block;
+    min-width: 100%;
+    font-family: inherit;
+    height: 2.5em !important;
+    padding: 0 0.625em;
+    outline: 0;
+    margin: 0;
+    text-align: left;
+
+}
+
+.form_inputdetails{
+    
+    font-size: 1em;
+    border-radius: 4px;
+    border-width: 1px;
+    border-style: solid;
+    display: block;
+    min-width: 100%;
+    font-family: inherit;
+    padding: 0.625em;
+    outline: 0;
+    margin: 0;
+    text-align: left;
+
+}
+
+
+.header {
+    color: rgb(0, 31, 52);
+    text-align: left;
+    margin-bottom: 1vw;
+    padding-top: 2rem;
+    font-size: 3rem;
+    height: 200px;
+}
+.head{
+    background-color: #ffe600;
+}
+.input{
+  margin-top:10px;
+}
+.custom-class{
+  cursor: pointer;
+	}
+.space-class{
+	padding-left: 5px;
+	padding-right: 5px;
+  }
+.custom-input{
+  margin-top: 3vh;
+
+}
+.footer{
+  background-color: #001f34;
+  height: 5vw;
+  width: 100%;
+  margin-top: 10vh;
+  margin-left: 0;
+}
+.custom_btn{
+    height: 2.5rem;		
+    background-color: #001f34;
+    color: white;
+    border-radius: 2.5rem;
+    font-size: 18px;
+    margin: 10px;
+    border: none!important;
+    float: right;
+}
+
+.custom_inline{
+    float: right;
+}
+
+.phonenumMsg{
+    margin-bottom:2rem;
+    font-size: 1.17em;
+}
+
+.phonenum{
+    font-size: 1.17em;
+}
+
+@media(min-width:1060px){
+	.media-query-dekstop{
+  font-family: sans-serif; 
+  font-size:13px;
+	padding-left: 55px;
+  }
+  .dynamic-padding{
+	padding-left: 60px;
+  }
+}
+/* Responsive styles for mobile */
+@media screen and (max-width: 1059px) {
+    .custom_width {
+      padding: 4vh;
+      width: 100%;
+    }
+    
+    .header {   
+      padding-left: 1rem;
+      padding-top: 3rem;
+      font-size: 3rem;
+    }
+    /* .head{
+     margin-top: 14vh;
+    } */
+    .custom_inline {
+      float: right;
+      text-align: center;
+      width: fit-content;
+    }
+    .custom_btn{
+      width:100%;
+      float:none;
+      margin-left: 0px;
+    }
+}
+
+/* Responsive styles for tablets */
+@media screen and (min-width: 1080px) and (max-width: 1024px) {
+    .media-query-dekstop{
+    font-family: sans-serif ; 
+    margin-left: 10px;
+	  font-size: 13px;
+    }
+    .custom_width {
+      width: 80%;
+    }
+  
+    .header {
+      font-size: 3rem;
+      text-align: left; 
+    }
+    
+    .custom_inline {
+      float: right;
+      text-align: center;
+      width: fit-content;
+    } 
+  }
+
+
+  /* Media query for smaller screens */
+@media (max-width:480px) {
+    .media-query-dekstop{
+    font-family: sans-serif ; 
+    margin-left: 10px;
+	font-size: 13px;
+    }
+
+    .header{
+        font-size: 3rem;
+        /* margin-top: 30%; */
+    }
+  }

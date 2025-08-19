@@ -1,0 +1,393 @@
+/* latin */
+/* @font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v30/KFOlCnqEu92Fr1MmEU9fBBc4.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face{
+font-family:segoe ui;
+font-style:normal;
+font-weight:400;
+src:local('Segoe UI'),url('https://fonts.cdnfonts.com/s/15051/Segoe UI.woff') format('woff');
+}
+
+
+
+@font-face{
+font-family:"segoe-ui-emoji-normal";
+src:url("https://www.dafontfree.net/data/46/s/63785/seguiemj.ttf") ,url("https://www.dafontfree.net/data/46/s/63785/seguiemj.ttf") ,url("https://www.dafontfree.net/data/46/s/63785/seguiemj.ttf");
+}
+
+@font-face{
+font-family:helvetica neue;
+font-style:normal;
+font-weight:500;
+src:local('Helvetica Neue'),url(https://fonts.cdnfonts.com/s/62895/HelveticaNeueMedium.woff) format('woff')}
+
+
+@font-face{
+font-family:arial;
+font-style:normal;
+font-weight:500;
+src:local('Arial'),url(https://fonts.cdnfonts.com/s/29105/ArialMdm.woff) format('woff');
+}
+
+
+
+
+
+@font-face {
+  font-family: 'Poppins Light';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://www.campquality.org.au/wp-content/themes/campquality/assets/dist/fonts/Poppins-Light.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Poppins SemiBold';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/poppins/v20/pxiByp8kv8JHgFVrLDz8Z1xlFQ.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Mr Orange';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://www.campquality.org.au/wp-content/themes/campquality/assets/dist/fonts/MrOrange.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+} */
+
+/* @font-face {
+    font-family: "Mr Orange";
+    src: url('/resource/CampQualityFonts/MrOrange.otf') ;
+}  */
+
+
+.font_orange{
+  font-family: Mr Orange;
+  font-size: 4rem;
+}
+
+.font_popinsLight{
+  font-family: Poppins Light;
+}
+
+.font_poppinsSemiBold{
+  font-family: Poppins SemiBold;
+
+}
+
+.font_popins{
+  font-family: Poppins,Roboto,Roboto,Helvetica Neue,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol;
+  font-weight: 500;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #001f34;
+    letter-spacing: .01em;
+}
+
+
+
+.nav-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 22px;
+  width: 22px;
+}
+
+.nav-toggle .bar {
+  height: 3px;
+  width: 100%;
+  background-color: black;
+  transition: all 100ms ease-in-out;
+}
+
+.nav-toggle:hover {
+  cursor: pointer;
+}
+
+.x:nth-of-type(1) {
+  transition: all 100ms ease-in-out;
+  transform: rotate(45deg);
+  transform-origin: top left;
+  width: 28px;
+}
+
+.x:nth-of-type(2) {
+  transition: all 100ms ease-in-out;
+  transform-origin: center;
+  width: 0;
+}
+
+.x:nth-of-type(3) {
+  transition: all 100ms ease-in-out;
+  transform: rotate(-45deg);
+  transform-origin: bottom left;
+  width: 28px;
+}
+
+.slds_customAnchor:hover{
+  text-decoration: none;
+}
+nav li a:after {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0.15rem;
+    background-color: #f37130;
+    opacity: 0;
+    transition: opacity .3s;
+    transition-delay: .12s;
+}
+nav li a:hover:after{
+   /* border-bottom: 3px solid #F37130;
+  text-decoration: none;  */
+  opacity: 1;
+}
+.custom_color2 a :hover{
+  border-bottom: none;
+  text-decoration: none;
+}
+
+/* .custom_color2 {
+  border-bottom: 3px solid #F37130;
+} */
+
+.logoSizing{
+	text-align: center;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+  
+.custom_nav_mobile {
+		display: none;    
+  }
+
+ .custom_nav li a{
+    display: block;
+    position: relative;
+    font-weight: 400;
+    padding: 1.1rem 0;
+    font-size: 15px;
+    color: #001f34;;
+    letter-spacing: .01em;
+  }
+  .custom_nav li+li{
+	   margin-left: 2.6rem;
+  }
+  .custom_nav ul{
+    list-style-type: none;
+    -ms-flex-align: center;
+    align-items: center;
+    margin-bottom: 0;
+  }
+.custom_nav {
+  margin-top: 5px;
+  background-color: #fafaf8;
+  /* margin-left: 5vh; */
+  padding: 0 8rem;
+  /* margin-bottom: 3px; */
+  
+
+}
+.dropdown-content_User{
+    display: none;
+    background-color: #fff;
+    color: black;
+    width: auto;
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+}
+.show {
+    display: block;
+}
+.custom_right{
+    position: absolute;
+    right: 0;
+    overflow: hidden;
+    top: 0;
+    padding: 10px;
+}
+.right-align {
+  text-align:right;
+  padding:5px;
+ /* margin-right: 1.5vw; */
+}
+.slds-context-bar__item:hover {
+  background-color: transparent;
+}
+img {
+    width: 301px;
+    height: 85px;
+}
+
+.custom_padding{
+  padding: 10px;
+}
+.slds-context-bar__item:not(.slds-no-hover):hover {
+  background-color: transparent;
+}
+.droplist {
+  width:100%;
+  right:0;
+  background-color:#fff;
+  margin-top: 16vw;
+}
+
+.customLiPadding{
+  padding: 1rem 0.7rem;
+}
+
+.index li {
+ z-index: 12;
+}
+.Header-position{
+    /* position: fixed; */
+    position: sticky;
+    width: 100%;
+    z-index: 10;
+    /* padding-bottom: 3px; */
+    top:0;
+    background-color: white;
+
+}
+.mobile-nav{
+  display: none;
+}
+.desktop{
+    display: block;
+  }
+  .dropdown-button_User abbr{
+    background-color: #001f34;
+    color: #fff;
+  }
+
+.topBorder{
+  border: 0.05rem solid transparent;
+  /* border-bottom-color: rgba(0,31,52,.15); */
+  border-top-color: rgba(0,31,52,.15);
+}
+@media (max-width: 1059px) {
+
+	.custom_nav{
+		display: none;    
+   }
+
+   .font_popinsLight{
+  font-family: Poppins Light;
+}
+  .custom_nav_mobile {
+		display: block;
+    background-color: #fff;
+    width: 100%;    
+  }
+  .btn-dropdown{
+    border: none;
+    box-shadow: none;
+  }
+  .header-padding{
+    padding: 0 0.5rem;
+}
+  .desktop{
+    display: none;
+  }
+  img {
+    width: 200px;
+    height: 55px;
+    text-align: left;
+  }
+
+  .mobile{
+  padding: 0 2rem;
+  margin-right: 3px;
+  }
+.mobile li {
+  width: 100%;
+  text-align: right;
+  list-style: none;
+  margin-right: 40px;
+  /* margin-left: 20px;
+  margin-top: 3vw; */
+}
+  .custom_right{
+    display: block;
+    /* position: relative; */
+    /* padding-right: 16px; */
+    margin-right: 6px;
+    padding-top: 10px;
+  }
+  .mobile-nav{
+  display: inline-block;
+  position: none;
+  padding-left: 5px;
+  }
+  .right-align {
+  float: right;
+  /* margin-right: 3px; */
+  padding-top: 11px;
+  }
+  .mobile-logo{
+    display: block;
+    /* width: 250px; */
+    /* height: 0px; */
+    margin-top: 10px;
+    margin-left: 10px;
+    margin-bottom: 5px;
+  }
+  .dropdown-content_User{
+    position: fixed;
+    text-align: right;
+    right: 3px;
+    z-index: 1;
+  }
+  .mobile-header {
+    display: block;
+  }
+    .mobile-header a{
+    padding: 1.1rem 2rem;
+    /* font-size: 1rem;
+    font-weight: 600; */
+    text-decoration: none;
+    border: 0.05rem solid transparent;
+    border-bottom-color: rgba(0,31,52,.15);
+    line-height: 1.33;
+    color: inherit;
+    display: block;
+    }
+
+    .Header-position{
+      position: sticky;
+    }
+
+    .droplist {
+  width:100%;
+  right:0;
+  background-color:#fff;
+  margin-top: 14vw;
+}
+ 
+}
+
+@media (max-width: 480px){
+     .droplist {
+  width:100%;
+  right:0;
+  background-color:#fff;
+  margin-top: 18vw;
+}
+
+
+}

@@ -1,0 +1,1064 @@
+/* @font-face {
+  font-family: "Poppins Light";
+  src: url('/resource/CampQualityFonts/Poppins-Light.ttf') format('TrueType');
+}
+@font-face {
+  font-family: "Poppins SemiBold";
+  src: url('/resource/CampQualityFonts/Poppins-SemiBold.ttf') format('TrueType');
+}
+@font-face {
+  font-family: "Mr Orange";
+  src: url('/resource/CampQualityFonts/MrOrange.otf') format('OpenType');
+} */
+
+/* ------------------ GENERAL FONT STYLES ------------------ */
+.custom-class {
+  cursor: pointer;
+}
+.font_orange {
+  font-family: 'Mr Orange';
+  height: 150px;
+}
+.font_popinsLight {
+  font-family: 'Poppins Light';
+}
+.font_poppinsSemiBold {
+  font-family: 'Poppins SemiBold';
+}
+
+/* ------------------ HEADER SECTION ------------------ */
+.headerImg {
+  height: 100px;
+  width: 100%;
+}
+.homeDiv {
+  background-color: #ffe600 !important;
+  padding-top: 2.5rem;
+}
+.home {
+  font-weight: inherit;
+  font-size: 3em;
+  margin-bottom: 1vw;
+  margin-left: 60px;
+   display: inline-block; /* or block, depending on layout */
+  white-space: normal; /* ensures wrapping is allowed */
+  word-break: break-word; /* optional: breaks long words if needed */
+}
+
+/* ------------------ MAIN GRID LAYOUT ------------------ */
+.main-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+
+/* ------------------ LEFT COLUMN: EXPERIENCE + WELCOME ------------------ */
+.experience-box {
+  background-color: #ffffff;
+  padding: 15px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  margin-bottom: 25px;
+}
+
+.experience-heading {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+.experience-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.experience-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* width: 100px; */
+    width: 104.33px;
+  text-align: center;
+}
+
+.experience-icon {
+  /* width: 60px; */
+  width: 104.33px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.experience-label {
+  margin-top: 8px;
+  font-size: 14px;
+}
+.section-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+.experience-options-horizontal {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.experience-item {
+  text-align: center;
+}
+
+.experience-icon {
+  height: 134px; /* Set a fixed height for consistent alignment */
+  width: 104.33px;
+  /* object-fit: contain; */
+}
+.experience-icon {
+  transition: transform 0.1s ease;
+}
+
+.experience-icon:hover {
+  transform: scale(1.1);
+  cursor: pointer;
+}
+.experience-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+
+
+/* ------------------ WELCOME BOX ------------------ */
+.welcome-box {
+  border: 2px solid #FFE600;
+  background-color: #FFF8BF;
+  padding: 20px;
+  border-radius: 16px;
+ 
+  width: 100%; /* ensures responsiveness */
+  box-sizing: border-box;
+}
+.welcome-title {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.welcome-text {
+  margin-bottom: 0;
+}
+
+.welcome-list li {
+  position: relative;
+  padding-left: 1.5em;
+  margin-bottom: 0; /* Remove space between list items */
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* Add some margin below the whole list to keep space from welcome-contact */
+.welcome-list {
+  margin-bottom: 1em; /* or adjust to your liking */
+}
+
+.welcome-list li::before {
+  content: "•"; /* You can replace this with "🔸", "🟡", etc. */
+  position: absolute;
+  left: 0;
+  color: black; /* Yellow bullet */
+  font-size: 1.2em;
+  line-height: 1;
+}
+
+.welcome-contact a {
+  color: #0070d2;
+  text-decoration: none;
+}
+.welcome-contact a:hover {
+  text-decoration: underline;
+}
+
+/* ------------------ RIGHT COLUMN: CONTENT SECTION ------------------ */
+
+/* Event card title */
+
+/* font */
+.font_orange{
+	font-family: Mr Orange;
+}
+.font_popinsLight{
+	font-family: Poppins Light;
+}
+.font_poppinsSemiBold{
+	font-family: Poppins SemiBold;
+}
+.astrickColor{
+	background-color: #FFF8BF;
+	border-radius: 15px;
+	border-style: 10px solid rgb(255, 255, 0);
+	padding:15px ;
+}
+.image-container {
+	color: #001f34;
+	 width: 100%;
+  max-width: 1200px;
+
+  /* if your wrapper lives in a flex context, allow it to shrink */
+  flex: 1 1 auto;    
+  min-width: 0;      
+  margin: 0 auto;        
+  position: relative;     
+}
+
+.badge-overlay {
+    position: absolute;
+    top: 25px;
+    right: 1.5rem;
+    background-color: #FFE600;
+    color: #050505;
+    padding: 6px 10px;
+    font-weight: 600;
+    border-radius: 5px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    z-index: 2;
+    box-shadow: 0 0 6px rgba(0,0,0,0.15);
+	 transform: translateZ(0);
+}
+.badge-overlay2 {
+	max-width: 300px;
+    background-color: #FFE600;
+    color: #050505;
+    padding: 6px 10px;
+    font-weight: 600;
+    border-radius: 5px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    z-index: 2;
+    box-shadow: 0 0 6px rgba(0,0,0,0.15);
+	 transform: translateZ(0);
+}
+.event-container {
+  background-color: #001F34;
+  border-radius: 10px;
+  text-align: center;
+  padding: 20px;
+  width: fit-content;
+  margin: auto;
+}
+
+.event-question {
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 20px;
+  padding-bottom: 15px;
+}
+
+.btn-request {
+  background-color: #FFE600;
+  border-radius: 30px;
+  padding: 7px 20px;
+  display: inline-block;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn-decline {
+  color: #FFFFFF;
+  text-decoration: underline;
+  font-size: 12px;
+  display: inline-block;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+.status-badge {
+    position: absolute;
+    top: 25px;
+    right: 1.5rem;
+    color: #001f34;
+    font-weight: 600;
+    padding: 3px 5px;
+    border-radius: 5px;
+   font-size: 6px;
+   z-index: 2;
+    display: flex;
+    align-items: center;
+}
+
+.status-badge-2 {
+	max-width: 150px;
+    color: #001f34;
+    font-weight: 600;
+    padding: 3px 5px;
+    border-radius: 5px;
+   font-size: 0.75rem;
+}
+.custom-icon-color {
+    --sds-c-icon-color-foreground-default: #001f34;
+}
+	.dynamic-padding{
+   
+     display: inline-block !important; /* or block, depending on layout */
+  white-space: normal !important; /* ensures wrapping is allowed */
+  word-break: break-word !important; /* optional: breaks long words if needed */
+	}
+.slds-theme_success{
+   background-color: #BFEAD2;
+}
+.slds-theme_error {
+  background-color: #EDD4E5;
+}
+.slds-theme_warning{
+	background-color: #BFE4F3;
+}
+.slds-theme_info{
+	background-color: #FFE600;
+}
+.info-icon {
+    margin-left: 0.25rem;
+}
+
+.slds-carousel__autoplay {
+	display: none;
+}
+.custom-class{
+	cursor: pointer;
+}
+.custom-class-Gateway{
+	align-items: center;
+display: inline-block;
+background-color: #FFEB00; /* bright yellow */
+  color: #111; /* dark text */
+  border: none;
+  padding: 10px 16px;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 9999px; /* fully rounded */
+  cursor: pointer;
+  transition: background-color 0.3s;
+
+}
+.slds-carousel__content{
+	object-fit: contain; 
+	/* height: 100%; */
+  	width: 100%;
+}
+.custom-class-Gateway:hover {
+background-color: #b1a10f
+}
+.fixImg {
+  width: 100%;
+  object-fit: contain;
+  height: fit-content; /* Default for small screens */
+}
+
+@media screen and (min-width: 768px) {
+  .fixImg {
+    height: 300px;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .fixImg {
+    height: 400px;
+  }
+}
+
+.event-booking-card {
+    border-radius: 16px;
+    padding: 15px;
+    background-color: #ffffff;
+    box-shadow:0 6px 15px rgba(0,0,0,0.15);
+}
+.request-booking-card{
+	padding: 15px;
+	background-color: #ffffff;
+	border-radius: 16px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+ 
+}
+
+.rsvp-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.rsvp-list li {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.custom-number {
+  font-family: 'Mr Orange';
+  font-size: 40px;
+  color: #031B4E;
+  margin-right: 1rem;
+  flex-shrink: 0;
+}
+
+.rsvp-content strong {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.rsvp-content p {
+  margin: 0;
+  color: #333;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.event-booking-card .title {
+    font-weight: 600;
+    font-size: 1.2rem;
+    margin-top: 0.5rem;
+}
+.event-highlight-card {
+ border: 1px solid #FFE600;
+  background-color: #FFF9D6;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 0 4px rgba(0,0,0,0.05);
+}
+
+.rsvp-box {
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 0 4px rgba(0,0,0,0.05);
+}
+
+
+.rsvp-list {
+  list-style-type: decimal;
+  padding-left: 20px;
+}
+
+.rsvp-list li {
+  margin-bottom: 16px;
+}
+
+.rsvp-list p {
+  margin: 4px 0 0 0;
+  font-size: 0.95rem;
+}
+
+
+.exampleHolder{
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	background-color: transparent;
+	height: 1110px;
+	width: 100%;
+	z-index: 30;
+}
+.fixImg>img{
+	height: 200px;
+}
+ .custom_nav{
+  padding: 10px 45px 10px 60px !important;
+ }
+   .header-padding{
+    padding: 0 0.5rem;
+}
+
+.update-box{
+	width:70%;
+	margin:auto;
+	margin-top: 1rem;
+	border: 1px solid #e5e5e5;
+	padding-bottom: 1rem;
+	border-radius: 15px; 
+	display: flow-root;
+}
+.details-box{
+	width:fit-content;
+	margin:auto;
+}
+.modalSize{
+	padding:1rem;
+}
+.sldsPadding{
+	margin:5px;
+}
+.value{
+	border-top: 1px solid #e5e5e5;
+	width:fit-content;
+	padding: 0.5rem;
+}
+.label{
+	font-weight: bold;
+}
+.form_btn {
+	width: fit-content;
+	border: 2px solid #001f34;
+	background-color: #001f34;
+	color: white;
+	border-radius: 4px;
+	font-size: 18px;
+	margin: 5px;
+}
+.backBtn{
+	margin: auto;
+	width: 70%;
+}
+.form_btn_cancel{
+	width: fit-content;
+	border: 2px solid #ffe600;
+	background-color: #ffe600;
+	color: 001f34;
+	border-radius: 4px;
+	font-size: 18px;
+	margin: 5px;
+}
+.align_btn{
+	float: right;
+}
+.alert{
+	color:#f37130;
+}
+.textarea{
+	width:100%;
+}
+.delete{
+	padding-left:10px;
+}
+.header {
+	color: rgb(0, 31, 52);
+	font-size: 3rem;
+	margin-bottom: 1vw;
+	padding-top: 2.5rem;
+}
+.head{
+	background-color: #ffe600;
+	height: 200px;
+}
+.headerImg {
+	height: 100px;
+	width:  100%;
+}
+.customTableDesign{
+	width: 70%;
+	margin: auto;
+}
+.custom-padding{
+	padding-top:1rem;
+	padding-left: 1.2rem;
+	padding-right: 1.3rem;
+}
+.propName{
+	color: white;
+	margin-left: 10px;
+}
+.space-class{
+	padding-left: 5px;
+	padding-right: 5px;
+}
+.wrapped-content{
+	text-wrap: balance;
+	white-space: break-spaces;
+}
+input[type=checkbox]{
+	width: 2.5rem;
+	height: 1.5rem;
+}
+.complete_btn{
+	float: right;
+}
+@media(min-width: 1060px){
+	.mid-panel-external{
+		margin-top: 30px;
+		border-radius: 16px;
+		
+	}
+	.right-panel-external{
+		padding-top: 20px;
+    /* overflow: hidden; */
+	}
+	.dynamic-adjustment-event{
+		justify-content: center;
+	}
+	.image-dimensions{
+		height: 165px;
+		width: 255px;
+	}
+	.left-panel-external{
+    	padding-top: 30px;
+	}
+
+	.astrickColor{
+		margin-bottom: 20px;
+	}
+	.left-panel{
+		padding: 10px;
+	}
+	
+	.right-panel{
+		padding-top: 10px;
+	}
+	.rsvp-box{
+		padding-top: 10px;
+	}
+	.media-query-dekstop{
+		font-family: sans-serif; 
+		font-size:13px;
+		padding-left: 55px;
+	}
+	.dynamic-padding{
+		padding-left: 60px;
+padding-top: 15px;
+     display: inline-block !important; /* or block, depending on layout */
+  white-space: normal !important; /* ensures wrapping is allowed */
+  word-break: break-word !important; /* optional: breaks long words if needed */
+	}
+}
+
+.wraptext{
+	display: contents;
+}
+
+@media(max-width:480px){
+	.middle-panel{
+		padding: 20px;
+	}
+	/* .right-panel{
+		padding: 20px;
+	} */
+	.left-panel{
+		padding: 20px;
+	}
+	.custom-box{
+		width: 90%;
+	}
+	.custom-padding{
+		padding-top: 0rem;
+	}
+	.form_btn{
+		max-width: 6.5rem;
+	}
+}
+@media(max-width:390px){
+	.left-col {
+  display: flex;
+  flex-direction: column;
+}
+
+/* On mobile: stack top-bottom normally */
+.left-top {
+  order: 1;
+}
+.left-bottom {
+  order: 4;
+}
+
+	/* .right-panel{
+		padding: 20px;
+	} */
+	.middle-panel{
+		padding: 20px;
+	}
+	.left-panel{
+		padding: 20px;
+	}
+	.custom_clslabel{
+		width: auto;
+	}
+	.form_btn1{
+		max-width: min-content !important;
+	}
+}
+.slds-carousel__image img{
+	width: auto !important;
+	max-width: 100% !important;
+	height: 150px !important;
+	max-height: 150px !important;
+}
+.slds-truncate{
+	white-space: break-spaces;
+}
+.form_input{
+	width: -webkit-fill-available;
+	height: 2.0em !important;
+	border-radius: 4px;
+}
+.slds-table td, .slds-table th {
+	padding: .25rem .5rem;
+	white-space: unset;
+	position: relative;
+}
+
+
+/* === Updated Responsive Styles for Screenshot Layout === */
+/* ===== Left Column Styling ===== */
+.camp-quality-events {
+  background-color: #fffde7;
+  padding: 1rem;
+  border-radius: 10px;
+  margin-bottom: 2rem;
+  box-shadow: 0 0 4px rgba(0,0,0,0.1);
+}
+
+
+
+.rsvp-box {
+  background-color: #ffffff;
+  padding: 4 rem;
+  border-radius: 15px;
+  border-style: 2px solid rgb(255, 255, 255);
+  box-shadow: 0 0 4px rgba(0,0,0,0.1);
+}
+
+.rsvp-process{
+	font-size: 20px;
+	padding: 10px;
+}
+
+.rsvp-step {
+  display: flex;
+  margin-bottom: 1rem;
+  align-items: flex-start;
+}
+
+.step-number {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #001f34;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.step-content h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #001f34;
+}
+
+.step-content p {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+/* ===== Middle & Right Column ===== */
+.events-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.column-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #001f34;
+}
+
+.event-card {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  overflow: hidden;
+}
+.event-booking-card{
+	background-color: white;
+	border-radius: 12px;
+	box-shadow:0 6px 15px rgba(0,0,0,0.15) !important;
+	overflow: hidden;
+}
+
+.event-carousel {
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+.event-status {
+  background-color: #ffe600;
+  font-weight: bold;
+  padding: 5px 10px;
+  font-size: 0.9rem;
+  color: #001f34;
+}
+
+.event-info {
+  padding: 10px;
+  text-align: center;
+}
+
+.event-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #001f34;
+  margin-bottom: 0.3rem;
+}
+
+
+.middle-column,
+.right-column {
+  padding: 0 1rem;
+}
+
+.section-heading {
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin-bottom: 1.2rem;
+  color: #001F34;
+}
+
+.event-card {
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease;
+}
+
+.event-card:hover {
+  transform: scale(1.01);
+}
+
+.image-wrapper {
+  position: relative;
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.yellow-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: #ffe600;
+  color: #000;
+  font-weight: bold;
+  font-size: 0.75rem;
+  padding: 5px 10px;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.event-details {
+  padding: 12px;
+}
+
+.event-title {
+  font-weight: 600;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.event-date {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 4px;
+}
+
+.right-column {
+  margin-right: 0;
+  padding-right: 0;
+  align-items: flex-start;
+}
+
+.booking-card {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+
+/* ===== Responsive Mobile Layout ===== */
+/* Tablet range - maintain desktop-like layout but responsive */
+@media(min-width: 769px) and (max-width: 1059px) {
+	.mid-panel-external{
+		padding-top: 20px;
+	}
+  .left-panel-external{
+    padding-top: 20px;
+  }
+  .right-panel-external{
+    padding-top: 20px;
+  }
+	
+	.badge-overlay{
+		font-size: 9px;
+		right: 1.5rem !important;
+	}
+	
+	/* /* .middle-panel{
+		padding: 15px;
+	} */
+	
+	/* .right-panel{
+		padding: 15px;
+	} */
+	
+	.left-panel{
+		padding: 15px;
+	}
+	
+	.media-query-dekstop{
+		font-family: sans-serif; 
+		margin-left: 10px;
+		font-size: 13px;
+	}
+	
+	.header{
+		padding-left: 1rem;
+		font-size: 2.5rem;
+	}
+	
+	/* Keep desktop grid layout for tablets */
+	.main-content {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+}
+
+/* Mobile specific styles only */
+@media(max-width: 768px) {
+  .main-grid{
+      padding: 20px;
+  }
+	.left-col {
+		display: flex;
+		flex-direction: column;
+	}
+
+	/* On mobile: stack top-bottom normally */
+	.left-top {
+		order: 1;
+	}
+	.left-bottom {
+		order: 4;
+	}
+	
+	.rsvp-box{
+		overflow: auto;
+		margin: 10px;
+	}
+	
+	.main-content {
+		display: flex;
+		flex-direction: column;
+	}
+
+	/* .mid-panel-external{
+		padding: 20px;
+	} */
+	
+	.badge-overlay{
+		font-size: 6px;
+		right: 22px !important;
+	}
+	
+	/* .middle-panel {
+		padding: 20px;
+	}
+	
+	.right-panel{
+		padding: 20px;
+	} */
+	
+
+	.events-column,
+	.middle-column {
+		display: block;
+	}
+
+	.event-card {
+		margin-bottom: 1.5rem;
+	}
+	
+	.left-panel{
+		padding: 20px;
+	}
+	
+	.media-query-dekstop{
+		font-family: sans-serif ; 
+		margin-left: 10px;
+		font-size: 13px;
+	}
+	
+	.header{
+		padding-left: 1rem;
+		font-size: 3rem;
+	}
+	
+	/* .head{
+		margin-top: 1rem;
+	} */
+}
+
+/* Mobile RSVP Process Section - Hidden on desktop, visible only on small mobile */
+.mobile-rsvp-section {
+  display: none; /* Hidden by default */
+}
+
+/* Desktop and Tablet styles - show original RSVP in sidebar */
+@media (min-width: 769px) {
+  .mobile-rsvp-section {
+    display: none !important; /* Hide mobile RSVP section on desktop/tablet */
+  }
+  
+  .left-bottom {
+    display: block !important; /* Show original RSVP box on desktop/tablet */
+  }
+}
+
+/* Only Small Mobile styles (phones) */
+@media (max-width: 768px) {
+  /* Hide original RSVP box on small mobile only */
+  .left-bottom {
+    display: none !important;
+  }
+  
+  /* Show mobile RSVP section on small mobile only */
+  .mobile-rsvp-section {
+    display: block !important;
+    margin-top: 20px;
+    padding: 0 15px;
+  }
+}
+@media screen and (min-width: 768px) {
+    .status-badge[c-familyHomePage_familyHomePage] {
+        font-size: 6px !important;
+    }
+}
+@media only screen and (min-width: 769px) and (max-width: 901px) {
+.badge-overlay{
+  /* border : 1px solid #000000; */
+  font-size:6px;
+}
+}
+/* 👇 Large screens (desktops and up) */
+@media screen and (min-width: 1024px) {
+    .status-badge[c-familyHomePage_familyHomePage] {
+        font-size: 12px !important;
+    }
+  }

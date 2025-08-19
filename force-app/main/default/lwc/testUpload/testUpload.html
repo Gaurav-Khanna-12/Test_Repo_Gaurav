@@ -1,0 +1,80 @@
+<template>
+    <lightning-card title="Contact Form" class="slds-p-around_medium">
+        <div class="form-container">
+            <!-- Name -->
+            <lightning-input
+                type="text"
+                name="name"
+                label="Name"
+                value={formData.name}
+                onchange={handleChange}>
+            </lightning-input>
+            <!-- Email -->
+            <lightning-input
+                type="email"
+                name="email"
+                label="Email"
+                value={formData.email}
+                onchange={handleChange}>
+            </lightning-input>
+            <!-- Select -->
+            <lightning-combobox
+                name="language"
+                label="Select an Option"
+                value={formData.language}
+                placeholder="Select an option"
+                options={options}
+                onchange={handleChange}>
+            </lightning-combobox>
+            <!-- Message -->
+            <lightning-textarea
+                name="message"
+                label="Message"
+                value={formData.message}
+                onchange={handleChange}>
+            </lightning-textarea>
+            <!-- File Upload -->
+            <div class="drop-area"
+                 ondragover={handleDragOver}
+                 ondragleave={handleDragLeave}
+                 ondrop={handleDrop}>
+                <template if:false={fileSelected}>
+                    <label for="file-input" class="drop-label">
+                        Drop your image here or click to browse
+                    </label>
+                    <input
+                        type="file"
+                        id="file-input"
+                        accept="image/*"
+                        onchange={handleFileChange}
+                        class="file-input"
+                    />
+                </template>
+                <template if:true={fileSelected}>
+                    <div class="preview-container">
+                        <div class="preview-image" style={previewStyle}></div>
+                        <span class="file-name">{fileName}</span>
+                        <lightning-button
+                            label="Delete"
+                            variant="destructive-outline"
+                            onclick={removeFile}
+                            class="slds-m-top_small">
+                        </lightning-button>
+                    </div>
+                </template>
+            </div>
+            <!-- Submit -->
+            <lightning-button
+                variant="brand"
+                label="Submit"
+                onclick={handleSubmit}
+                class="slds-m-top_medium">
+            </lightning-button>
+        </div>
+    </lightning-card>
+</template>
+
+
+
+
+

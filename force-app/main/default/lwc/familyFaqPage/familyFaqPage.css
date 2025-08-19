@@ -1,0 +1,71 @@
+/* font */
+.font_orange{
+  font-family: Mr Orange;
+  /* font-size: 4rem; */
+}
+
+.font_popinsLight{
+  font-family: Poppins Light;
+}
+
+.font_poppinsSemiBold{
+  font-family: Poppins SemiBold;
+}
+.custom-class{
+  cursor: pointer;
+	}
+.space-class{
+	padding-left: 5px;
+	padding-right: 5px;
+  }
+.header {
+    color: rgb(0, 31, 52);
+    /* font-weight: bolder; */
+    font-size: 3rem;
+    margin-bottom: 1vw;
+    padding-top: 3rem;
+    height: 200px;
+}
+.head{
+    /* margin-top: 12vw; */
+    background-color: #ffe600;
+}
+.headerImg {
+  height: 100px;
+  width:  100%;
+}
+
+.update-box{
+  width:80%;
+  margin:auto;
+  margin-top: 2rem;
+  padding-bottom: 1rem;
+}
+
+  @media(min-width:1060px){
+	.media-query-dekstop{
+  font-family: sans-serif; 
+  font-size:13px;
+	padding-left: 55px;
+  }
+  .dynamic-padding{
+	padding-left: 60px;
+  }
+}
+@media(max-width:1059px){
+  .header{
+     padding-left: 1rem;
+    padding-top: 0 rem !important;
+    font-size: 3rem;
+  }
+
+  .head{
+    margin-top: 1rem;
+  }
+  .media-query-dekstop{
+    font-family: sans-serif ; 
+    margin-left: 10px;
+	font-size: 13px;
+    /* font-size:13px; */
+  	}
+}

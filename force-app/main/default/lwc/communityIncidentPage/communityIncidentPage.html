@@ -1,0 +1,250 @@
+<template>
+	<div if:true={waitForRes} class="exampleHolder">
+		<lightning-spinner alternative-text="Loading" size="large" variant="brand"></lightning-spinner>
+	</div>
+	<div>
+		<div class="head">
+			<div class="header font_orange">
+				<h1>{label.incidents}</h1>
+			</div>
+			<img src={headerblueImg} class="headerImg">
+		</div>
+
+		<div class="slds-box">
+			<p class="custom_Tex">
+				Camp Quality takes safety extremely seriously and believes safety is everyone’s responsibility. We ask our volunteers to report any incident or near miss as soon as possible, no later than four hours after the incident occurs. If the incident is of a serious nature or you require further advice, please call 1800 CQ SAFE.
+			</p>
+
+			<div class="custom_btn font_popinsLight">
+				<a class="download" href="https://campqualityaudemo.sharepoint.com/sites/Volunteers2/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FVolunteers2%2FShared%20Documents%2FGeneral%2FSafety%20%26%20Compliance%2FCQ%20Safe%20%2D%20Incident%20Management%20Guide%20%2D%20Volunteers%2Epdf&parent=%2Fsites%2FVolunteers2%2FShared%20Documents%2FGeneral%2FSafety%20%26%20Compliance&p=true&ga=1" target="_blank">
+					<button class="form_btn">{label.downloadIncident}</button>
+				</a>
+				<a class="add" href="https://form.jotform.com/232456856395065" target="_blank">
+					<button class="form_btn">{label.addNewBtn}</button>
+				</a>
+			</div>
+
+			<div if:false={showMessage}>
+				<div if:false={openRecord} class="slds-scrollable">
+					<table class="slds-table slds-table_cell-buffer slds-no-row-hover slds-table_bordered customTableDesign">
+						<thead>
+							<tr class="slds-line-height_reset">
+								<th scope="col" onclick={handleSort} data-field="Name" style="cursor: pointer">
+									<div class="slds-truncate slds-grid slds-grid_vertical-align-center">
+										{label.incidentIdtableHeader}
+										<lightning-icon icon-name={incidentIdSortIcon} size="xx-small" class="slds-m-left_x-small"></lightning-icon>
+									</div>
+								</th>
+								<th scope="col" onclick={handleSort} data-field="Incident_Date_Time__c" style="cursor: pointer">
+									<div class="slds-truncate slds-grid slds-grid_vertical-align-center">
+										{label.incidentDateTimetableHeader}
+										<lightning-icon icon-name={incidentDateSortIcon} size="xx-small" class="slds-m-left_x-small"></lightning-icon>
+									</div>
+								</th>
+								<th scope="col" onclick={handleSort} data-field="Incident_Type__c" style="cursor: pointer">
+									<div class="slds-truncate slds-grid slds-grid_vertical-align-center">
+										{label.incidentTypeTableHeader}
+										<lightning-icon icon-name={incidentTypeSortIcon} size="xx-small" class="slds-m-left_x-small"></lightning-icon>
+									</div>
+								</th>
+								<th scope="col" onclick={handleSort} data-field="Affected_Person__c" style="cursor: pointer">
+									<div class="slds-truncate slds-grid slds-grid_vertical-align-center">
+										{label.affectedPerson}
+										<lightning-icon icon-name={affectedPersonSortIcon} size="xx-small" class="slds-m-left_x-small"></lightning-icon>
+									</div>
+								</th>
+								<th scope="col" onclick={handleSort} data-field="Reporters_Name__c" style="cursor: pointer">
+									<div class="slds-truncate slds-grid slds-grid_vertical-align-center">
+										{label.reporternameTableheader}
+										<lightning-icon icon-name={reporterNameSortIcon} size="xx-small" class="slds-m-left_x-small"></lightning-icon>
+									</div>
+								</th>
+								<th scope="col">
+									<div class="slds-truncate slds-align_absolute-center">{label.actionTableHeader}</div>
+								</th>
+							</tr>
+						</thead>
+						<tbody class="custom_border">
+							<template if:true={incidentDataAccess}>
+								<template for:each={incidentDataAccess} for:item="incident">
+									<tr class="slds-hint-parent" key={incident.Id}>
+										<th scope="row">
+											<div class="slds-truncate">{incident.Name}</div>
+										</th>
+										<td>
+											<div class="slds-truncate">{incident.Incident_Date_Time__c}</div>
+										</td>
+										<td>
+											<div class="slds-truncate">{incident.Incident_Type__c}</div>
+										</td>
+										<td>
+											<div class="slds-truncate">{incident.Affected_Person__c}</div>
+										</td>
+										<td>
+											<div class="slds-truncate">{incident.Reporters_Name__c}</div>
+										</td>
+										<td class="slds-align_absolute-center">
+											<div class="slds-truncate form_btn" style="text-align: center;">
+												<span onclick={viewhandle} data-id={incident.Id}>View</span>
+											</div>
+										</td>
+									</tr>
+								</template>
+							</template>
+						</tbody>
+					</table>
+				</div>
+			</div>
+
+				<div if:true={openRecord}>
+	
+	<div style="width:100% ">
+	<lightning-card title="Incident Record Details" icon-name="standard:record" style="width:80%" >
+    <div class="slds-grid slds-wrap font_popinsLight">
+        <!-- Left Column -->
+        <div class="slds-size_1-of-2 slds-p-horizontal_small">
+			<div class="slds-form-element">
+                <label class="slds-form-element__label" for="incidentDateTime">Incident Id</label>
+                <input type="text" id="name" value={record.Name} class="slds-input" disabled />
+            </div>
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="incidentDateTime">Incident Date/Time</label>
+                <input type="text" id="incidentDateTime" value={record.Incident_Date_Time__c} class="slds-input" disabled />
+            </div>
+
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="severity">Severity</label>
+                <input type="text" id="severity" value={record.Severity__c} class="slds-input" disabled />
+            </div>
+
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="status">Status</label>
+                <input type="text" id="status" value={record.Status__c} class="slds-input" disabled />
+            </div>
+
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="stakeholdersInvolved">Stakeholder/s Involved</label>
+                <input type="text" id="stakeholdersInvolved" value={record.Stakeholder_s_Involved__c} class="slds-input" disabled />
+            </div>
+
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="stakeholdersOther">Stakeholder/s Other</label>
+                <textarea class="slds-textarea" style="min-height: 50px;" disabled>{record.Stakeholder_s_Other__c}</textarea>
+            </div>
+
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="incidentLocation">Incident Location</label>
+                <input type="text" id="incidentLocation" value={record.Incident_Location__c} class="slds-input" disabled />
+            </div>
+
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="incidentDescription">Incident Description</label>
+                <textarea class="slds-textarea" style="min-height: 200px;" disabled>{record.Incident_description__c}</textarea>
+            </div>
+
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="emergencyServicesRequired">Were emergency services required?</label>
+                <input type="text" id="emergencyServicesRequired" value={record.Were_emergency_services_required__c} class="slds-input" disabled />
+            </div>
+
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="firstAidRequired">Was first aid required?</label>
+                <input type="text" id="firstAidRequired" value={record.Was_first_aid_required__c} class="slds-input" disabled />
+            </div>
+
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="firstAidProvided">First Aid Provided</label>
+                <textarea class="slds-textarea" style="min-height: 50px;" disabled>{record.First_Aid_provided__c}</textarea>
+            </div>
+
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="firstAider">First Aider</label>
+                <input type="text" id="firstAider" value={record.First_Aider__c} class="slds-input" disabled />
+            </div>
+
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="reportersName">Reporter’s Name</label>
+                <textarea class="slds-textarea" style="min-height: 100px;" disabled>{record.Reporters_Name__c}</textarea>
+            </div>
+
+			 <div class="slds-form-element">
+                <label class="slds-form-element__label" for="staffVolunteersInvolved">Staff / Volunteers Involved</label>
+                <textarea class="slds-textarea" style="min-height: 50px;" disabled>{record.Staff_Volunteers_Involved__c}</textarea>
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="slds-size_1-of-2 slds-p-horizontal_small">
+            <div class="slds-form-element" if:false={hideIncidentTypeInDetail}>
+                <label class="slds-form-element__label" for="incidentType">Incident Type</label>
+                <input type="text" id="incidentType" value={record.Incident_Type__c} class="slds-input" disabled />
+            </div>
+
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="typeOfBehaviour">Type of Behaviour</label>
+                <input type="text" id="typeOfBehaviour" value={record.Type_of_Behaviour__c} class="slds-input" disabled />
+            </div>
+
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="observedTriggers">Observed Triggers</label>
+                <input type="text" id="observedTriggers" value={record.Observed_Triggers__c} class="slds-input" disabled />
+            </div>
+
+
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="injuriesSustained">Injuries Sustained?</label>
+                <input type="text" id="injuriesSustained" value={record.Injuries_sustained__c} class="slds-input" disabled />
+            </div>
+
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="natureOfBodilyInjury">Nature of Bodily Injury</label>
+                <input type="text" id="natureOfBodilyInjury" value={record.Nature_of_bodily_injury__c} class="slds-input" disabled />
+            </div>
+
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="emergencyContactNotified">Emergency Contact Notified</label>
+                <input type="text" id="emergencyContactNotified" value={record.Emergency_Contact_Notified__c} class="slds-input" disabled />
+            </div>
+
+			  <div class="slds-form-element">
+                <label class="slds-form-element__label" for="supervisorName">Supervisor Name</label>
+                <input type="text" id="supervisorName" value={record.Supervisor_Name__c} class="slds-input" disabled />
+            </div>
+
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="callDetails">Call Details</label>
+                <textarea class="slds-textarea" style="min-height: 200px;" disabled>{record.Call_Details__c}</textarea>
+            </div>
+
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="supervisorNotifiedDate">Supervisor Notified Date</label>
+                <input type="text" id="supervisorNotifiedDate" value={record.Supervisor_Notified_Date__c} class="slds-input" disabled />
+            </div>
+
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="actionsTaken">Actions Taken</label>
+                <textarea class="slds-textarea" style="min-height: 50px;" disabled>{record.Actions_taken__c}</textarea>
+            </div>
+
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="volunteerComments">Volunteer Comments</label>
+                <textarea class="slds-textarea" style="min-height: 200px;" disabled>{record.Volunteer_Comments__c}</textarea>
+            </div>
+
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="addComments">Add Comments</label>
+                <textarea class="slds-textarea" style="min-height: 100px;" onchange={changeCommentHandler}></textarea>
+            </div>
+        </div>
+    </div>
+</lightning-card>
+</div>
+					<div class="custom_btn font_popinsLight">
+						<!--<button class="form_btn_cancel" onclick={closedDetails} >Back</button>--->
+						<button class="form_btn_save" onclick={handleSave} >Save</button>
+					</div>
+				</div>
+			</div>
+			<c-site-footer> </c-site-footer>
+		</div>
+</template>

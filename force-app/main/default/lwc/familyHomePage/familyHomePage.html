@@ -1,0 +1,220 @@
+<template>
+  <div style="background-color: #FAFAF8;">
+    <!-- Header -->
+    <div class="head">
+      <div class="header font_orange">
+        <div class="media-query-dekstop">
+          <!-- <span class="custom-class" onclick={OpenHome}>Home</span> -->
+        </div>
+        <h1 class="dynamic-padding">HELLO, {firstName}</h1>
+      </div>
+    </div>
+    <!-- Main Grid Layout -->
+    <div class="slds-grid main-grid">
+      <!-- LEFT COLUMN -->
+      <!-- LEFT COLUMN -->
+      <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 left-panel-external left-col">
+
+        <!-- Book an Experience Box -->
+        <div class="experience-box">
+          <h2 class="column-title"><strong>Book an Experience</strong></h2>
+
+          <!-- Image Row -->
+          <div class="experience-row">
+            <div class="experience-item" onclick={OpenGetaway}>
+              <img src={familyGetawayImg} class="experience-icon" alt="Family Getaways" />
+              <div class="experience-label"></div>
+            </div>
+            <div class="experience-item" onclick={OpenEvent}>
+              <img src={funDaysImg} class="experience-icon" alt="Camps & Fun Days" />
+              <div class="experience-label"></div>
+            </div>
+            <div class="experience-item" onclick={showUnavailableAlert}>
+              <img src={talkingCancerImg} class="experience-icon" alt="Talking About Cancer" />
+              <div class="experience-label"></div>
+            </div>
+          </div>
+        </div>
+
+        <!--Welcome Box (independent) -->
+        <div class="welcome-box">
+          <h3 class="welcome-title">Welcome to your Camp Quality Family Portal!</h3>
+          <p class="welcome-text"><strong>Here you can:-</strong></p>
+          <ul class="welcome-list">
+            <li>Explore Camp Quality programs and services</li>
+            <li>Update your preferences</li>
+            <li>Manage invitations, registrations and communications</li>
+          </ul>
+          <p class="welcome-contact">
+            If you need assistance or have any questions,<br />
+            always feel free to reach out on <a href="tel:1300662267">1300 662 267</a>.<br />
+            <span style="display: inline-block; margin-top: 8px;">We would love to hear from you! 💛</span>
+          </p>
+        </div>
+
+      </div>
+
+
+      <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 mid-panel-external middle">
+        <template if:true={isLoading}>
+          <div class="request-booking-card middle-panel"
+            style="position: relative; min-height: 400px; min-width: 300px;">
+            <h2 class="column-title"><strong>Request to Attend</strong></h2>
+            <lightning-spinner class="custom-spinner" alternative-text="Loading" size="large"
+              variant="brand"></lightning-spinner>
+          </div>
+        </template>
+        <template if:false={isLoading}>
+          <template if:true={hasRequestEvents}>
+            <div class="request-booking-card middle-panel">
+              <h2 class="column-title"><strong>Request to Attend</strong></h2>
+              <template for:each={requestEvents} for:item="item">
+                <div key={item.Id} class="event-card">
+                  <div class="image-container" data-id={item.Id}>
+                    <template if:true={item.bolbData}>
+                      <template if:true={item.bolbData.length}>
+                        <div class="badge-overlay" style="cursor:pointer;" onclick={eventDetailsHandleDirect} 
+                          data-id={item.Id}>
+                          Request to Attend by {item.EndDate}
+                        </div>
+                        <lightning-carousel disable-auto-scroll style="height:210px; cursor:pointer;">
+                          <template for:each={item.bolbData} for:item="blob">
+                            <lightning-carousel-image key={blob}
+                              class="slds-carousel__content slds-scrollable_none slds-carousel__image fixImg "
+                              alternative-text="Sample Image" style="height:238px;" src={blob}
+                              onmousedown={stopPropagation} ontouchstart={stopPropagation}
+                              onclick={eventDetailsHandleDirect} data-id={item.Id} href="javascript:void(0);">
+                            </lightning-carousel-image>
+                          </template>
+                        </lightning-carousel>
+                      </template>
+                    </template>
+                    <template if:false={item.bolbData.length}>
+                      <div class="badge-overlay" style="top: 15px; cursor:pointer;" onclick={eventDetailsHandleDirect}
+                        data-id={item.Id}>
+                        <!-- Badge with custom inline styling -->
+                        Request to Attend by {item.EndDate}
+                      </div>
+                      <div class="fallback-card slds-align_absolute-center"
+                        style="height:210px; background:#f4f4f4; display:flex; align-items:center; justify-content:center; cursor:pointer;"
+                        onclick={eventDetailsHandleDirect} data-id={item.Id}>
+                        <span class="slds-text-body_regular" style="color:#c1c1c1;"></span>
+                      </div>
+                    </template>
+                  </div>
+                  <h3 class="slds-align_absolute-center" style="font-weight: 600; font-size:20px; cursor:pointer"
+                    onclick={eventDetailsHandleDirect} data-id={item.Id}>{item.Portal_Title__c}</h3>
+                  <p class="slds-align_absolute-center" style="font-weight: 400; margin-bottom: 10px; cursor:pointer"
+                    onclick={eventDetailsHandleDirect} data-id={item.Id}>{item.StartDate}</p>
+                </div>
+              </template>
+            </div>
+          </template>
+        </template>
+        <template if:false={isLoading}>
+          <template if:false={hasRequestEvents}>
+            <div class="event-booking-card right" style="max-width: none;">
+              <span class="section-heading"><strong>Request to Attend</strong></span>
+              <div style="padding: 20px;">
+                <img src={NoReqEveent} alt="No Request Event Image" class="event-image slds-align_absolute-center"
+                  style="height: 200px;" />
+              </div>
+              <div class="slds-align_absolute-center" style="font-weight: 600; font-size:18px">
+                <span>Sorry, nothing right now</span>
+              </div>
+              <div class="slds-align_absolute-center" style="margin-bottom: 10px;">
+                <span>Please check back later. For now, how about some quality time away from it all?</span>
+              </div>
+              <span class="slds-align_absolute-center">
+                <button class="custom-class-Gateway" onclick={openGateway}>Explore Getaways</button>
+              </span>
+            </div>
+          </template>
+        </template>
+      </div>
+      <!-- RIGHT COLUMN -->
+      <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 right-panel-external ">
+        <div class="right-panel">
+          <template if:true={isLoading}>
+            <div class="event-booking-card" style="position: relative; min-height: 400px; min-width: 300px;">
+              <h2 class="column-title"><strong>Your Bookings</strong></h2>
+              <lightning-spinner class="custom-spinner" alternative-text="Loading" size="large"
+                variant="brand"></lightning-spinner>
+            </div>
+          </template>
+          <template if:false={isLoading}>
+            <div if:true={hasEvent} class="event-booking-card">
+              <h2 class="column-title">Your Bookings</h2>
+              <template for:each={events} for:item="item">
+                <div key={item.Id} class="image-container event-card">
+                  <!-- Container for image + badge -->
+                  <div class="image-container">
+                    <!-- STATUS BADGE -->
+                    <template if:true={item.bolbData.length}>
+                      <template for:each={item.statusInfo} for:item="status">
+                        <span key={status.label} class={item.eventClasses}
+                          style="display: flex; align-items: center; cursor: pointer;" data-id={item.Id}
+                          onclick={eventDetailsHandleDirect}>
+                          {status.label}
+                          <lightning-icon icon-name={status.icon} size="x-small" class=" custom-icon-color"
+                            style="margin-left: 5px;"></lightning-icon>
+                        </span>
+                      </template>
+
+                      <!-- IMAGE CAROUSEL -->
+                      <lightning-carousel disable-auto-scroll style="height:210px; cursor:pointer;">
+                        <template for:each={item.bolbData} for:item="blob">
+                          <lightning-carousel-image
+                            class="slds-carousel__content slds-scrollable_none slds-carousel__image fixImg"
+                            alternative-text="Sample Image" description="" style="height:238px;" key={blob} src={blob}
+                            onmousedown={stopPropagation} ontouchstart={stopPropagation} data-id={item.Id}
+                            onclick={eventDetailsHandleDirect} href="javascript:void(0);">
+                          </lightning-carousel-image>
+                        </template>
+                      </lightning-carousel>
+                    </template>
+
+                    <!-- If no image present -->
+                    <template if:false={item.bolbData.length}>
+                      <div class="fallback-card slds-align_absolute-center"
+                        style="height:210px; background:#f4f4f4; display:flex; align-items:center; justify-content:center; cursor:pointer;"
+                        onclick={eventDetailsHandleDirect} data-id={item.Id}>
+                        <span class="slds-text-body_regular" style="color:#c1c1c1;"></span>
+                      </div>
+                      <template for:each={item.statusInfo} for:item="status">
+                        <span key={status.label} class={item.eventClasses}
+                          style="display: flex; align-items: center; top:15px !important; right:0.5 rem !important; cursor: pointer;"
+                          onclick={eventDetailsHandleDirect} data-id={item.Id}>
+                          <!-- Dynamic Icon -->
+                          {status.label}
+                          <lightning-icon icon-name={status.icon} size="x-small" class=" custom-icon-color"
+                            style="margin-left: 5px;"></lightning-icon>
+                        </span>
+                      </template>
+                    </template>
+                  </div>
+
+                  <!-- Title + Date -->
+                  <h3 class="slds-align_absolute-center" style="font-weight: 600; font-size:20px;cursor:pointer"
+                    onclick={eventDetailsHandleDirect} data-id={item.Id}>{item.Portal_Title__c}</h3>
+                  <p class="slds-align_absolute-center" style="font-weight: 400; margin-bottom: 10px;cursor:pointer"
+                    onclick={eventDetailsHandleDirect} data-id={item.Id}>{item.StartDate}</p>
+                </div>
+              </template>
+            </div>
+          </template>
+          <template if:false={isLoading}>
+            <div if:false={hasEvent} class="event-booking-card ">
+              <h2 class="column-title"><strong>Your Event Bookings</strong></h2>
+              <img src={NoEventImg} class="image-dimensions slds-align_absolute-center">
+              <span class="slds-align_absolute-center" style="padding-bottom: 10px; padding-top: 5px;">No Current
+                Bookings</span>
+              <span>Looks like you haven't requested any events. Explore events to get started.</span>
+            </div>
+          </template>
+        </div>
+      </div>
+    </div>
+    <c-site-footer> </c-site-footer>
+  </div>
+</template>

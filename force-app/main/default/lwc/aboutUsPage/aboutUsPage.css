@@ -1,0 +1,28 @@
+.custom-container{
+	color : black;
+}
+.custom-font{
+	/* font-family: Mr Orange; */
+	font-size: 14px;
+}
+.font_orange{
+  font-family: Mr Orange;
+  font-size: 4rem;
+  padding-left: 1rem !important;
+}
+.head{
+    background-color: #FFF8BF;	
+}
+.header {
+    color: rgb(0, 31, 52);
+    /* font-weight: bolder; */
+    font-size: 3rem;
+    margin-bottom: 1vw;
+    padding-left: 8rem;
+    padding-top: 3rem;
+}
+.headerImg {
+  background-color: #FFF8BF;	
+  height: 100px;
+  width:  100%;
+}

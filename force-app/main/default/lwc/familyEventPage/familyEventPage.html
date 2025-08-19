@@ -1,0 +1,1661 @@
+<template>
+  <div style="background-color: #FAFAF8;">
+    <!-- <div if:true={waitForRes} class="exampleHolder">
+		<lightning-spinner alternative-text="Loading" size="large" variant="brand"></lightning-spinner>
+	</div> -->
+    <template if:false={eventDetails}>
+      <div class="head">
+        <div class="header font_orange">
+          <div class="media-query-dekstop">
+            <span class="custom-class" onclick={OpenHome}>Home</span>
+            <span class="space-class">></span>
+            <span class="custom-class" onclick={OpenEvent}>Events</span>
+          </div>
+          <h1 class="dynamic-padding">{label.eventHeading}</h1>
+        </div>
+        <!-- <img src={headerSkyBlueImg} class="headerImg"> -->
+      </div>
+    </template>
+    <template if:true={eventDetails}>
+      <div class="head">
+        <div class="header font_orange">
+          <div class="media-query-dekstop">
+            <span class="custom-class" onclick={OpenHome}>Home</span>
+            <span class="space-class">></span>
+            <span class="custom-class" onclick={OpenEvent}>Events</span>
+            <span class="space-class">></span>
+            <span class="custom-class"><u>{eventDetail.portalTitle}</u></span>
+          </div>
+          <h1 class="dynamic-padding" style="text-transform: uppercase;">{eventDetail.portalTitle}</h1>
+        </div>
+        <!-- <img src={headerSkyBlueImg} class="headerImg"> -->
+      </div>
+    </template>
+    <template if:false={showChildComponent}>
+      <div if:false={eventDetails}>
+        <div class="slds-grid slds-wrap events-container dynamic-adjustment-event main-content">
+          <!-- Left Sidebar -->
+          <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 left-panel-external left-col">
+            <div class="left-panel">
+              <!-- Camp Quality Events Box -->
+              <div class="event-highlight-card left-top ">
+                <span style="font-size: 20px; font-weight: 600">Camp Quality Events</span>
+                <p style="padding-top: 10px; padding-bottom: 10px;"><i>"I left home feeling broken and unable to go on
+                    and returned feeling completely refreshed and ready to go again."</i> – Melinda, Camp Quality mum.
+                </p>
+                <p><strong>See something that tickles your fancy?</strong></p>
+                <p style="padding-top: 10px;">
+                  Select one or more events from the list to submit a request to attend.
+                  We’ll send you a message to confirm your request has been received.
+                  After the RSVP date, we’ll be in touch to let you know if your place has been confirmed.
+                </p>
+              </div>
+
+              <div class="rsvp-box left-bottom">
+                <div class="rsvp-process">
+                  <h2><strong>RSVP Process</strong></h2>
+                </div>
+                <ol class="rsvp-list">
+                  <li>
+                    <span class="custom-number" style="padding-left: 7px; padding-right: 8.45px;">I</span>
+                    <div class="rsvp-content">
+                      <strong>Request to Attend Event</strong>
+                      <p>Select “Request to Attend” and choose ONLY the family members who wish to attend.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="custom-number">2</span>
+                    <div class="rsvp-content">
+                      <strong>Review and Confirm Details</strong>
+                      <p>Carefully review and confirm the details of all selected family members. It's important to
+                        check medical information, dietary needs, allergies, and any additional care requirements.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="custom-number">3</span>
+                    <div class="rsvp-content">
+                      <strong>Review and Availability Check by Camp Quality</strong>
+                      <p>Once RSVPs close, Camp Quality staff will review all requests and check availability and
+                        suitability. Please note submitting a Request to Attend does NOT guarantee a place at the event.
+                      </p>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="custom-number">4</span>
+                    <div class="rsvp-content">
+                      <strong>Confirmation or Waitlist Notification</strong>
+                      <p>If your Request to Attend is accepted, you’ll receive a confirmation email. If the event is
+                        full, you will be placed on a waiting list and notified via email.</p>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+          <!-- Middle Column -->
+          <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 mid-panel-external middle">
+            <template if:true={isLoading}>
+              <div class="request-booking-card middle-panel"
+                style="position: relative; min-height: 400px; min-width: 300px;">
+                <h2 class="column-title">Request to Attend</h2>
+                <lightning-spinner alternative-text="Loading" size="large" variant="brand"></lightning-spinner>
+              </div>
+            </template>
+            <template if:false={isLoading}>
+              <div if:true={hasRequestEvents} class="request-booking-card middle-panel">
+                <h2 class="column-title">Request to Attend</h2>
+                <template for:each={requestEvents} for:item="item">
+                  <div key={item.Id} class="event-card">
+                    <!-- Image container for badge + image -->
+                    <div class="image-container" data-id={item.Id}>
+                      <!-- If image(s) exist -->
+                      <template if:true={item.bolbData}>
+                        <template if:true={item.bolbData.length}>
+                          <!-- Badge with default styling -->
+                          <div class="badge-overlay" style="cursor:pointer;" onclick={eventDetailsHandleDirect}
+                            data-id={item.Id}>
+                            Request to Attend by {item.EndDate}
+                          </div>
+                          <!-- Carousel -->
+                          <lightning-carousel disable-auto-scroll style="height:210px; cursor:pointer;">
+                            <template for:each={item.bolbData} for:item="blob">
+                              <lightning-carousel-image key={blob}
+                                class="slds-carousel__content slds-scrollable_none slds-carousel__image fixImg"
+                                alternative-text="Sample Image" description="" style="height:238px;" src={blob}
+                                onmousedown={stopPropagation} ontouchstart={stopPropagation}
+                                onclick={eventDetailsHandleDirect} data-id={item.Id} href="javascript:void(0);">
+                              </lightning-carousel-image>
+                            </template>
+                          </lightning-carousel>
+                        </template>
+                      </template>
+
+                      <!-- If no images -->
+                      <template if:false={item.bolbData.length}>
+                        <div class="badge-overlay" style="top: 15px; cursor:pointer;" onclick={eventDetailsHandleDirect}
+                          data-id={item.Id}>
+                          <!-- Badge with custom inline styling -->
+                          Request to Attend by {item.EndDate}
+                        </div>
+                        <div class="fallback-card slds-align_absolute-center"
+                          style="height:210px; background:#f4f4f4; display:flex; align-items:center; justify-content:center; cursor:pointer;"
+                          onclick={eventDetailsHandleDirect} data-id={item.Id}>
+                          <span class="slds-text-body_regular" style="color:#c1c1c1;"></span>
+                        </div>
+                      </template>
+                    </div>
+                    <!-- Event Info -->
+                    <h3 class="slds-align_absolute-center" style="font-weight: 600; font-size:20px; cursor:pointer"
+                      onclick={eventDetailsHandleDirect} data-id={item.Id}>{item.Portal_Title__c}</h3>
+                    <p class="slds-align_absolute-center" style="font-weight: 400; margin-bottom: 10px; cursor:pointer"
+                      onclick={eventDetailsHandleDirect} data-id={item.Id}>{item.StartDate}</p>
+                  </div>
+                </template>
+              </div>
+            </template>
+            <template if:false={isLoading}>
+              <div if:false={hasRequestEvents} class="event-booking-card right" style="max-width: none;">
+                <span class="section-heading">Request to Attend</span>
+                <div style="padding: 20px;">
+                  <img src={NoReqEveent} alt="No Request Event Image" class="event-image slds-align_absolute-center"
+                    style="height: 200px;">
+                </div>
+                <div class="slds-align_absolute-center" style="font-weight: 600; font-size:18px">
+                  <span>Sorry, nothing right now</span>
+                </div>
+                <div class="slds-align_absolute-center" style="margin-bottom: 10px;">
+                  <span>Please check back later. For now, how about some quality time away from it all?</span>
+                </div>
+                <span class="slds-align_absolute-center">
+                  <button class="custom-class-Gateway" onclick={openGateway}>Explore Getaways</button>
+                </span>
+              </div>
+            </template>
+          </div>
+          <!-- Right Column -->
+          <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 right-panel-external ">
+            <div class="right-panel">
+              <template if:true={isLoading}>
+                <div class="event-booking-card" style="position: relative; min-height: 400px; min-width: 300px;">
+                  <h2 class="column-title"><strong>Your Bookings</strong></h2>
+                  <lightning-spinner alternative-text="Loading" size="large" variant="brand"></lightning-spinner>
+                </div>
+              </template>
+              <div if:true={hasEvent} class="event-booking-card">
+                <h2 class="column-title">Your Bookings</h2>
+                <template for:each={events} for:item="item">
+                  <div key={item.Id} class="image-container event-card">
+                    <!-- Container for image + badge -->
+                    <div class="image-container">
+                      <!-- STATUS BADGE -->
+                      <template if:true={item.bolbData.length}>
+                        <template for:each={item.statusInfo} for:item="status">
+                          <span key={status.label} class={item.eventClasses}
+                            style="display: flex; align-items: center; cursor: pointer;" data-id={item.Id}
+                            onclick={eventDetailsHandleDirect}>
+                            {status.label}
+                            <lightning-icon icon-name={status.icon} size="x-small" class=" custom-icon-color"
+                              style="margin-left: 5px;"></lightning-icon>
+                          </span>
+                        </template>
+
+                        <!-- IMAGE CAROUSEL -->
+                        <lightning-carousel disable-auto-scroll style="height:210px; cursor:pointer;">
+                          <template for:each={item.bolbData} for:item="blob">
+                            <lightning-carousel-image
+                              class="slds-carousel__content slds-scrollable_none slds-carousel__image fixImg"
+                              alternative-text="Sample Image" description="" style="height:238px;" key={blob} src={blob}
+                              onmousedown={stopPropagation} ontouchstart={stopPropagation} data-id={item.Id}
+                              onclick={eventDetailsHandleDirect} href="javascript:void(0);">
+                            </lightning-carousel-image>
+                          </template>
+                        </lightning-carousel>
+                      </template>
+                      <!-- If no image present -->
+                      <template if:false={item.bolbData.length}>
+                        <div class="fallback-card slds-align_absolute-center"
+                          style="height:210px; background:#f4f4f4; display:flex; align-items:center; justify-content:center; cursor:pointer;"
+                          onclick={eventDetailsHandleDirect} data-id={item.Id}>
+                          <span class="slds-text-body_regular" style="color:#c1c1c1;"></span>
+                        </div>
+                        <template for:each={item.statusInfo} for:item="status">
+                          <span key={status.label} class={item.eventClasses}
+                            style="display: flex; align-items: center; top:15px !important; right:0.5 rem !important; cursor: pointer;"
+                            onclick={eventDetailsHandleDirect} data-id={item.Id}>
+                            <!-- Dynamic Icon -->
+                            {status.label}
+                            <lightning-icon icon-name={status.icon} size="x-small" class=" custom-icon-color"
+                              style="margin-left: 5px;"></lightning-icon>
+                          </span>
+                        </template>
+                      </template>
+
+                    </div>
+
+                    <!-- Title + Date -->
+                    <h3 class="slds-align_absolute-center" style="font-weight: 600; font-size:20px;cursor:pointer"
+                      onclick={eventDetailsHandleDirect} data-id={item.Id}>{item.Portal_Title__c}</h3>
+                    <p class="slds-align_absolute-center" style="font-weight: 400; margin-bottom: 10px;cursor:pointer"
+                      onclick={eventDetailsHandleDirect} data-id={item.Id}>{item.StartDate}</p>
+                  </div>
+                </template>
+              </div>
+              <!-- <div if:false={hasEvent} class="event-booking-card ">
+                <h2 class="column-title">Your Event Bookings</h2>
+                <img src={NoEventImg} class="image-dimensions slds-align_absolute-center">
+                <span class="slds-align_absolute-center" style="padding-bottom: 10px; padding-top: 5px;">No Current
+                  Bookings</span>
+                <span>Looks like you haven't requested any events. Explore events to get started.</span>
+              </div> -->
+
+            </div>
+          </div>
+        </div>
+        <!-- Mobile RSVP Process Section - Display on mobile only after the three main columns -->
+        <div class="slds-col slds-size_1-of-1 mobile-rsvp-section">
+          <div class="rsvp-box mobile-rsvp-box" style="background-color: #FFF8BF !important;">
+            <div class="rsvp-process">
+              <h2><strong>RSVP Process</strong></h2>
+            </div>
+            <ol class="rsvp-list">
+              <li>
+                <span class="custom-number" style="padding-left: 7px; padding-right: 8.45px;">I</span>
+                <div class="rsvp-content">
+                  <strong>Request to Attend Event</strong>
+                  <p>Select "Request to Attend" and choose ONLY the family members who wish to attend.</p>
+                </div>
+              </li>
+              <li>
+                <span class="custom-number">2</span>
+                <div class="rsvp-content">
+                  <strong>Review and Confirm Details</strong>
+                  <p>Carefully review and confirm the details of all selected family members. It's important to check
+                    medical information, dietary needs, allergies, and any additional care requirements.</p>
+                </div>
+              </li>
+              <li>
+                <span class="custom-number">3</span>
+                <div class="rsvp-content">
+                  <strong>Review and Availability Check by Camp Quality</strong>
+                  <p>Once RSVPs close, Camp Quality staff will review all requests and check availability and
+                    suitability. Please note submitting a Request to Attend does NOT guarantee a place at the event.</p>
+                </div>
+              </li>
+              <li>
+                <span class="custom-number">4</span>
+                <div class="rsvp-content">
+                  <strong>Confirmation or Waitlist Notification</strong>
+                  <p>If your Request to Attend is accepted, you'll receive a confirmation email. If the event is full,
+                    you will be placed on a waiting list and notified via email.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <!-- Event Detail Page -->
+      <div if:true={eventDetails}>
+        <nav class="custom_nav font_popins" role="navigation" style="border-bottom: 1px solid #e3e3e3;">
+          <ul class="slds-grid">
+            <li>
+              <a class={eventTabClass} title="Event Details" onclick={handleTabClick} data-tab="event">
+                <span title="Event Details" style="color: black; font-weight: 600;">Event Details</span>
+              </a>
+            </li>
+            <li>
+              <a class={mapTabClass} title="Map" onclick={handleTabClick} data-tab="map">
+                <span title="Map" style="color: black; font-weight: 600;">Map</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <template if:true={showMap}>
+          <template if:true={hasMarkers}>
+            <div class="mobile-adjustment" style="padding-left:0%; ">
+              <lightning-map zoom-level="16" map-markers={addressMarkers} map-title="Event Location"
+                center-label="Campaign Locations" style="height: 400px; width: 100%; overflow: hidden;">
+              </lightning-map>
+            </div>
+          </template>
+          <template if:false={hasMarkers}>
+            <div class="mobile-adjustment2">
+              <img src={NoEventImg} class="image-dimensions slds-align_absolute-center" />
+              <span style="font-weight: 500; color:#001F34; font-size:24px; margin-top:20px;"
+                class="slds-align_absolute-center">
+                Unable to load map at this time
+              </span>
+            </div>
+          </template>
+        </template>
+        <div class="slds-grid slds-wrap slds-gutters mobile-adjustment" style="margin-top:25px; gap:30px;">
+          <div class="middle-box slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+            <!-- invited case -->
+            <div class="desktopview">
+              <template if:true={isInvited}>
+                <div class="badge-overlay2" style="margin-bottom: 15px;">
+                  Request to Attend by {eventDetail.endDate}
+                </div>
+              </template>
+
+              <!-- non‑invited case -->
+              <template if:false={isInvited}>
+                <div>
+                  <span class={attendanceClasses} data-id={attendance.Id} style="display: flex; align-items: center;">
+                    {attendanceStatusInfo.label}
+                    <lightning-icon icon-name={attendanceStatusInfo.icon} size="x-small" style="margin-left: 5px;"
+                      class="custom-icon-color">
+                    </lightning-icon>
+                  </span>
+                </div>
+              </template>
+            </div>
+            <div class="custom-box slds-grid slds-wrap font_popinsLight">
+              <span class="column-title font_poppinsSemiBold" style="font-weight: 10; margin-top:15px;">Event
+                Details</span>
+              <!-- <button class="form_btn" onclick={backHandle} >Back</button> -->
+              <div style="margin-bottom: 20px; color: #001F34; font-weight: 400; font-family: 'Salesforce Sans';">
+                <span> {eventDetail.portalDescription}</span>
+              </div>
+            </div>
+            <div style="display: flex; align-items: flex-start; margin-bottom: 20px;">
+              <!-- icon container -->
+              <div>
+                <img src={calendarimg} style="height: 37px; width: 35px;" />
+              </div>
+
+              <!-- text container: stack its children vertically -->
+              <div style="display: flex; flex-direction: column; justify-content: center; margin-left: 8px;">
+                <span
+                  style="font-weight: 100; font-family : 'Poppins SemiBold'; font-size: 18px; line-height: 1.2; margin-bottom: 5px; color: #001F34;">
+                  Date and time
+                </span>
+                <span style="font-size: 14px; color: #001F34; line-height: 1.5; font-weight:400;">
+                  {eventDetail.startDate}
+                </span>
+                <span style="font-size: 14px; color: #001F34; line-height: 1.5;font-weight:400;">
+                  {eventDetail.eventTime}
+                </span>
+                <span style="font-size: 14px; color: #001F34; line-height: 1.5; font-weight:400;">
+                  Event Lasts {eventDetail.EventDuration}
+                </span>
+              </div>
+            </div>
+
+            <template if:true={eventDetail.addStreet}>
+              <div style="display: flex; align-items: flex-start; margin-bottom: 20px;">
+                <div>
+                  <img src={locationimg} alt="Location" style="height: 40px; width: 40px; margin-right: 7px;" />
+                </div>
+                <div style="
+					display: flex;
+					flex-direction: column;
+					justify-content: center;
+				">
+                  <span style="
+					font-weight: 100; font-family : 'Poppins SemiBold';
+					font-size: 20px;
+					margin-bottom: 8px;
+					color: #001F34;
+					">
+                    Location
+                  </span>
+                  <span style="
+					font-size: 16px;
+					font-weight: 500;
+					margin-bottom: 4px;
+					color: #001F34;
+					">
+                    {eventDetail.AccountName}
+                  </span>
+                  <span style="
+					font-size: 14px;
+					margin-bottom: 2px;
+					color: #001F34;
+					">
+                    {eventDetail.addStreet}
+                  </span>
+                  <span style="font-size: 14px; color: #001F34; line-height: 1.5; font-weight:400;">
+                    {eventDetail.addCity} {eventDetail.addState} {eventDetail.addPostalCode}
+                  </span>
+                </div>
+              </div>
+            </template>
+            <!-- Display the "Included" options -->
+            <template if:true={hasIncludedOptions}>
+              <div style="padding-left: 15px; margin-bottom: 20px;">
+                <span style="font-weight: 100; font-family : 'Poppins SemiBold';
+						font-size: 20px;
+						margin-bottom: 8px;
+						color: #001F34;">Included</span>
+                <ul>
+                  <template for:each={includedOptions} for:item="option">
+                    <li key={option.Id} class="slds-item">
+                      <!-- Display the Icon and Event Option -->
+                      <img src={checkImg} alt="Check Icon" class="slds-m-right_small"
+                        style="height: 16px; width: 16px;">
+                      {option.Event_Option__c}
+                    </li>
+                  </template>
+                </ul>
+              </div>
+            </template>
+            <template if:true={hasWhatToBringOptions}>
+              <div style="padding-left: 15px; margin-bottom: 20px;">
+                <span style="font-weight: 100; font-family : 'Poppins SemiBold';
+						font-size: 20px;
+						margin-bottom: 8px;
+						color: #001F34;">What to Bring</span>
+                <ul>
+                  <template for:each={whatToBringOptions} for:item="option">
+                    <li key={option.Id} class="slds-item">
+                      <!-- Display the Icon and Event Option -->
+                      <img src={checkImg} alt="Check Icon" class="slds-m-right_small"
+                        style="height: 16px; width: 16px;">
+                      {option.Event_Option__c}
+                    </li>
+                  </template>
+                </ul>
+              </div>
+            </template>
+            <template if:true={hasExcludedOptions}>
+              <div style="padding-left: 15px; margin-bottom: 20px;">
+                <span style="font-weight: 100; font-family : 'Poppins SemiBold';
+                            font-size: 20px;
+                            margin-bottom: 8px;
+                            color: #001F34;">Excluded</span>
+                <ul>
+                  <template for:each={excludedOptions} for:item="option">
+                    <li key={option.Id} class="slds-item">
+                      <img src={checkImg} alt="Check Icon" class="slds-m-right_small"
+                        style="height: 16px; width: 16px;">
+                      {option.Event_Option__c}
+                    </li>
+                  </template>
+                </ul>
+              </div>
+            </template>
+
+            <div class="rsvp-box left-bottom" style="background-color: #FFF8BF; border: 1px solid #FFE600;">
+              <div class="rsvp-process">
+                <h2><strong>RSVP Process</strong></h2>
+              </div>
+              <ol class="rsvp-list">
+                <li>
+                  <span class="custom-number" style="padding-left: 7px; padding-right: 8.45px;">I</span>
+                  <div class="rsvp-content">
+                    <strong>Request to Attend Event</strong>
+                    <p>Select “Request to Attend” and choose ONLY the family members who wish to attend.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="custom-number">2</span>
+                  <div class="rsvp-content">
+                    <strong>Review and Confirm Details</strong>
+                    <p>Carefully review and confirm the details of all selected family members. It's important to check
+                      medical information, dietary needs, allergies, and any additional care requirements.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="custom-number">3</span>
+                  <div class="rsvp-content">
+                    <strong>Review and Availability Check by Camp Quality</strong>
+                    <p>Once RSVPs close, Camp Quality staff will review all requests and check availability and
+                      suitability. Please note submitting a Request to Attend does NOT guarantee a place at the event.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <span class="custom-number">4</span>
+                  <div class="rsvp-content">
+                    <strong>Confirmation or Waitlist Notification</strong>
+                    <p>If your Request to Attend is accepted, you’ll receive a confirmation email. If the event is full,
+                      you will be placed on a waiting list and notified via email.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+          <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 right-panel-adjustment">
+            <!-- span -->
+            <div class="showOnmobile">
+              <template if:true={isInvited}>
+                <div class="badge-overlay2" style="margin-bottom: 15px;">
+                  Request to Attend by {eventDetail.endDate}
+                </div>
+              </template>
+              <!-- non‑invited case -->
+              <template if:false={isInvited}>
+                <div>
+                  <span class={attendanceClasses} data-id={attendance.Id} style="display: flex; align-items: center;">
+                    {attendanceStatusInfo.label}
+                    <lightning-icon icon-name={attendanceStatusInfo.icon} size="x-small" style="margin-left: 5px;"
+                      class="custom-icon-color">
+                    </lightning-icon>
+                  </span>
+                </div>
+              </template>
+            </div>
+            <template if:true={isInvited}>
+              <div class="event-container">
+                <p class="event-question">Do you wish to attend this event?</p>
+                <div>
+                  <span class="btn-request" onclick={handleRequestClick}>
+                    Request to attend this event
+                    <span class="custom-icon" style="margin-left: 4px;">
+                      <svg width="1em" height="1em" viewBox="0 0 15 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M8.034 4.5131C7.84349 4.5131 7.44517 4.5131 6.80439 4.49543C6.18093 4.47776 5.69602 4.47776 5.36697 4.47776C4.95132 4.47776 4.27591 4.47776 3.35803 4.46009C2.44016 4.44243 1.86865 4.42476 1.6262 4.42476C0.916142 4.42476 0.483182 4.90178 0.500501 5.30814C0.535138 5.96184 0.708321 6.40353 1.00273 6.61554C1.45301 6.93356 2.31893 7.0749 3.61781 7.05723C3.8949 7.05723 4.34518 7.03957 4.96864 7.00423L6.49266 6.93356C8.64014 6.89823 10.1642 6.84522 11.0474 6.79222L10.3027 7.83461C9.86975 8.34697 9.24628 8.84166 8.43232 9.28335C7.72227 9.68971 7.47981 9.91939 7.32394 10.4141C7.20271 10.8204 7.30662 11.1738 7.60104 11.5095C7.79154 11.7392 8.15523 11.8805 8.67478 11.9688C8.96919 12.0395 9.38483 11.9865 9.38483 11.8452C9.38483 11.6508 9.47142 11.4918 9.64461 11.3858C9.80047 11.2975 10.2334 10.9618 10.9781 10.3787C11.7228 9.77805 12.329 9.26569 12.7966 8.824C13.1083 8.52365 13.4373 8.15263 13.7664 7.69327C14.0954 7.21624 14.3206 6.86289 14.4245 6.61554C14.4938 6.45653 14.5111 6.15619 14.4938 5.74983C14.4764 5.32581 14.4245 5.02546 14.3206 4.86645C14.234 4.74278 14.0088 4.53076 13.6105 4.24808C13.2122 3.94773 12.9351 3.71805 12.7792 3.55904C12.5714 3.34703 12.2597 2.97601 11.8267 2.46365L11.0474 1.52727C10.5798 0.979572 10.0083 0.555548 9.29824 0.219863C8.86528 0.00785256 8.2245 -0.0628181 8.034 0.0608547C7.63567 0.325869 7.46249 0.643886 7.54908 0.979572C7.70495 1.58027 7.80886 1.91596 7.89545 1.98663C7.98204 2.07496 8.17254 2.1103 8.44964 2.1103L9.40215 2.94068C9.62729 3.15269 10.0429 3.61205 10.6491 4.30108C9.47142 4.44243 8.6055 4.5131 8.034 4.5131Z"
+                          fill="currentColor" />
+                      </svg>
+                    </span>
+                  </span>
+                </div>
+                <div>
+                  <span class="btn-decline" onclick={handleDeclineClick}>Decline Event</span>
+                </div>
+              </div>
+              <template if:true={showDeclineModal}>
+                <div class="modal-backdrop2"></div>
+                <section class="custom-modal2">
+                  <button class="close-button2" onclick={closeModal2}>✕</button>
+                  <h2 class="modal-heading2">Are you sure you wish to decline?</h2>
+                  <p class="modal-body2">
+                    No problem – sorry you can’t make it! Declining means you will no longer receive updates or
+                    reminders for this event.
+                  </p>
+                  <div class="modal-actions2">
+                    <button class="btn-outline2" onclick={closeModal2} style="margin-top: 0px">Go back</button>
+                    <button class="btn-primary2" onclick={DeclineEventApex}>Yes, decline event</button>
+                  </div>
+                </section>
+              </template>
+            </template>
+            <template if:true={isAccepted}>
+              <div class="event-container">
+                <p class="event-question">You're in!</p>
+                <div class="event-buttons">
+                  <div>
+                    <span style="color:white;">Great News - your request has been accepted.</span>
+                  </div>
+                  <div style="margin-top: 15px;">
+                    <span style="color:white;">We will be in touch soon with all the details. We can't wait
+                      to see you there!</span>
+                  </div>
+                </div>
+              </div>
+            </template>
+            <template if:true={isDeclined}>
+              <div class="event-container">
+                <p class="event-question">We have received your cancellation request.</p>
+                <div class="event-buttons">
+                  <div>
+                    <span style="color:white;">Thanks for letting us know you can't make it. We hope to see you at
+                      another Camp Quality event soon!</span>
+                  </div>
+                  <div>
+                    <span class="btn-decline" onclick={ContactUS}>Contact Us</span>
+                  </div>
+                </div>
+              </div>
+            </template>
+            <template if:true={isRequestToAttend}>
+              <div class="event-container">
+                <p class="event-question">Request to attend Pending</p>
+                <div class="event-buttons">
+                  <div>
+                    <span class="btn-request" onclick={updateRegHandle}>Update request details</span>
+                  </div>
+                  <div onclick={confirmcancelation}>
+                    <span class="btn-outline custom-style"
+                      style="text-decoration:none; border: 1px solid white; border-radius: 20px; padding:8px 15px;">Cancel
+                      request to attend</span>
+                  </div>
+                  <!-- Modal popup: -->
+                  <template if:true={cancelationwindow}>
+                    <div class="popup-backdrop"></div>
+                    <div class="popup-modal cancelrequest">
+                      <!-- Close button (top-right corner) -->
+                      <button class="closepopup" onclick={closerequestcancelation}>✕</button>
+                      <!-- Header -->
+                      <h3 class="popup-title">Cancel Request to Attend</h3>
+                      <!-- Dropdown -->
+                      <label class="popup-label aligntext"><span style="color:red;">*</span>
+                        <p>Please let us know your reason for cancelling</p>
+                      </label>
+                      <lightning-combobox value={selectedDeclinedReason} options={declinedReasonOptions}
+                        placeholder="Select reason" onchange={handleDietDescriptionChange2}
+                        class="popup-combobox roundedoptions">
+                      </lightning-combobox>
+                      <!-- Button -->
+                      <div class="popup-button-container">
+                        <button class="popup-add-btn" onclick={handleDeclineEvent2}>Cancel Request</button>
+                      </div>
+                      <template if:true={showErrorMessage}>
+                        <div class="slds-text-color_error slds-m-top_small">
+                          Please select a reason for declining.
+                        </div>
+                      </template>
+                    </div>
+                  </template>
+                  <!-- Modal popup ends: -->
+                  <div>
+                    <span class="btn-decline" onclick={ContactUS}>Contact Us</span>
+                  </div>
+                </div>
+              </div>
+            </template>
+          </div>
+        </div>
+        <div if:true={showUpdatePanel} class="slds-scrollable custom-padding custom-box"
+          style="padding-left:1.4rem;padding-right:1.3rem;">
+          <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped"
+            aria-label="Example table of Opportunities with striped rows">
+            <thead>
+              <tr class="slds-line-height_reset">
+                <th class="" scope="col">
+                  <div class="slds-truncate">Name</div>
+                </th>
+                <th class="" scope="col">
+                  <div class="slds-truncate">Request to Attend</div>
+                </th>
+                <th class="" scope="col">
+                  <div class="slds-truncate">Family Member Details</div>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <template for:each={conData} for:item="tableData">
+                <tr class="slds-hint-parent" key={tableData.Id}>
+                  <th data-label="Contact Name" scope="row">
+                    <div class="slds-truncate" title="Cloudhub">{tableData.Name}</div>
+                  </th>
+                  <td data-label="Close Date">
+                    <div class="slds-truncate">
+                      <span> <input type="checkbox" name="options" disabled="" checked={tableData.attend} /></span>
+                    </div>
+                  </td>
+                  <td data-label="Contact">
+                    <div if:true={tableData.confirmdetails} class="slds-truncate form_btn">
+                      <button data-id={tableData.Id} data-memid={tableData.memId} onclick={confirmHandle}
+                        class="form_btn">
+                        Update Detail
+                      </button>
+                    </div>
+                    <!-- <span if:true={showConfirmAlert} class="alert">
+										<span if:true={tableData.confirmdetails}>
+											You must confirm that the details of each family member are correct.
+										</span>
+									</span> -->
+                    <span if:true={showConfirmAlert} class="alert">
+                      <span if:true={tableData.attend}>
+                        You must confirm that the details of each family member are correct.
+                      </span>
+                    </span>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </template>
+    <template if:true={showChildComponent}>
+      <div style="background-color: #FAFAF8; padding-top: 30px; padding-bottom: 30px;" class="requestToAttendMobile">
+        <!-- ✅ Progress Bar -->
+        <div class="progress-bar">
+          <div class={stepClass0}></div>
+          <div class={stepClass1}></div>
+          <div class={stepClass2}></div>
+          <div class={stepClass3}></div>
+          <div class={stepClass4}></div>
+          <div class={stepClass5}></div>
+          <div class={stepClass6}></div>
+        </div>
+        <!-- ✅ STEP 1: Event Details -->
+        <template if:true={showStep1}>
+          <div class="tab-container">
+            <h2 class="column-title">Event Details</h2>
+            <p class="description">Confirm you would like to attend this event</p>
+            <p class="requiredPage1">
+              <span style="color: red;">*</span> Required Fields
+            </p>
+            <div class="event-name">{eventDetail.portalTitle}</div>
+            <div style="display: flex; align-items: flex-start; margin-bottom: 20px;">
+              <!-- icon container -->
+              <div>
+                <img src={calendarimg} style="height: 37px; width: 35px;" />
+              </div>
+              <!-- text container: stack its children vertically -->
+              <div style="display: flex; flex-direction: column; justify-content: center; margin-left: 8px;">
+                <span
+                  style="font-weight: 100; font-family : 'Poppins SemiBold'; font-size: 18px; line-height: 1.2; margin-bottom: 5px; color: #001F34;">
+                  Date and time
+                </span>
+                <span style="font-size: 14px; color: #001F34; line-height: 1.5; font-weight:400;">
+                  {eventDetail.startDate}
+                </span>
+                <span style="font-size: 14px; color: #001F34; line-height: 1.5;font-weight:400;">
+                  {eventDetail.eventTime}
+                </span>
+                <span style="font-size: 14px; color: #001F34; line-height: 1.5; font-weight:400;">
+                  Event Lasts {eventDetail.EventDuration}
+                </span>
+              </div>
+            </div>
+            <div style="display: flex; align-items: flex-start; margin-bottom: 20px;">
+              <!-- icon -->
+              <div>
+                <img src={locationimg} alt="Location" style="height: 40px; width: 40px; margin-right: 7px;" />
+              </div>
+              <div style="display: flex;flex-direction: column;justify-content: center;">
+                <span
+                  style="font-weight: 100; font-family : 'Poppins SemiBold';font-size: 20px;margin-bottom: 8px;color: #001F34;">
+                  Location
+                </span>
+                <span style="font-size: 16px;font-weight: 500;margin-bottom: 4px;color: #001F34;">
+                  {eventDetail.AccountName}
+                </span>
+                <span style="font-size: 14px;margin-bottom: 2px;color: #001F34;">
+                  {eventDetail.addStreet}
+                </span>
+                <span style="font-size: 14px; color: #001F34; line-height: 1.5; font-weight:400;">
+                  {eventDetail.addCity} {eventDetail.addState} {eventDetail.addPostalCode}
+                </span>
+              </div>
+            </div>
+            <div class="input-group">
+              <label class="required-label" style="font-weight: 700;font-size: 16px;"><span style="color: red;">*</span>
+                Which session would you like to attend?</label>
+              <lightning-combobox name="session" value={selectedSession} options={pickListValueSession}
+                onchange={handleSessionChange} class="session-select">
+                variant="label-hidden">
+              </lightning-combobox>
+            </div>
+            <button class={confirmBtnCls} onclick={goToStep2} disabled={sessionNotSelected}>Confirm</button>
+          </div>
+        </template>
+        <!-- ✅ STEP 2: Who is attending -->
+        <template if:true={showStep2}>
+          <div class="tab-container">
+            <h2 class="section-title">Who is attending?</h2>
+            <p class="description">Please select which family members will be attending</p>
+
+            <template if:true={familyData.contactList}>
+              <template for:each={familyData.contactList} for:item="member">
+                <div key={member.Id} style="margin: 8px 0 16px 0; display: flex; align-items: center;">
+                  <input type="checkbox" id={member.Id} data-name={member.Name} onchange={handleCheckboxChange}
+                    style="accent-color: #ffde00; width: 18px; height: 18px; margin-right: 8px;"
+                    checked={member.selected} />
+                  <label for={member.Id} style="font-size: 14px; color: #001F34; margin: 0;">
+                    {member.Name}
+                  </label>
+                </div>
+              </template>
+            </template>
+            <div class="note">
+              🛈&nbsp;<span class="note-text">
+                <strong> Note:</strong> If there are any changes to availability, please let us know as soon as possible
+                so that we can offer this opportunity to another family.
+              </span>
+            </div>
+            <div class="button-group">
+              <button class="prev-button" onclick={goToStep1}><svg class="reverse-arrow" width="1em" height="1em"
+                  viewBox="0 0 15 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M8.034 4.5131C7.84349 4.5131 7.44517 4.5131 6.80439 4.49543C6.18093 4.47776 5.69602 4.47776 5.36697 4.47776C4.95132 4.47776 4.27591 4.47776 3.35803 4.46009C2.44016 4.44243 1.86865 4.42476 1.6262 4.42476C0.916142 4.42476 0.483182 4.90178 0.500501 5.30814C0.535138 5.96184 0.708321 6.40353 1.00273 6.61554C1.45301 6.93356 2.31893 7.0749 3.61781 7.05723C3.8949 7.05723 4.34518 7.03957 4.96864 7.00423L6.49266 6.93356C8.64014 6.89823 10.1642 6.84522 11.0474 6.79222L10.3027 7.83461C9.86975 8.34697 9.24628 8.84166 8.43232 9.28335C7.72227 9.68971 7.47981 9.91939 7.32394 10.4141C7.20271 10.8204 7.30662 11.1738 7.60104 11.5095C7.79154 11.7392 8.15523 11.8805 8.67478 11.9688C8.96919 12.0395 9.38483 11.9865 9.38483 11.8452C9.38483 11.6508 9.47142 11.4918 9.64461 11.3858C9.80047 11.2975 10.2334 10.9618 10.9781 10.3787C11.7228 9.77805 12.329 9.26569 12.7966 8.824C13.1083 8.52365 13.4373 8.15263 13.7664 7.69327C14.0954 7.21624 14.3206 6.86289 14.4245 6.61554C14.4938 6.45653 14.5111 6.15619 14.4938 5.74983C14.4764 5.32581 14.4245 5.02546 14.3206 4.86645C14.234 4.74278 14.0088 4.53076 13.6105 4.24808C13.2122 3.94773 12.9351 3.71805 12.7792 3.55904C12.5714 3.34703 12.2597 2.97601 11.8267 2.46365L11.0474 1.52727C10.5798 0.979572 10.0083 0.555548 9.29824 0.219863C8.86528 0.00785256 8.2245 -0.0628181 8.034 0.0608547C7.63567 0.325869 7.46249 0.643886 7.54908 0.979572C7.70495 1.58027 7.80886 1.91596 7.89545 1.98663C7.98204 2.07496 8.17254 2.1103 8.44964 2.1103L9.40215 2.94068C9.62729 3.15269 10.0429 3.61205 10.6491 4.30108C9.47142 4.44243 8.6055 4.5131 8.034 4.5131Z"
+                    fill="currentColor" />
+                </svg> Prev</button>
+              <button disabled={isdisabled} class={shownextbtncss} onclick={goToStep3}>Next <svg width="1em"
+                  height="1em" viewBox="0 0 15 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M8.034 4.5131C7.84349 4.5131 7.44517 4.5131 6.80439 4.49543C6.18093 4.47776 5.69602 4.47776 5.36697 4.47776C4.95132 4.47776 4.27591 4.47776 3.35803 4.46009C2.44016 4.44243 1.86865 4.42476 1.6262 4.42476C0.916142 4.42476 0.483182 4.90178 0.500501 5.30814C0.535138 5.96184 0.708321 6.40353 1.00273 6.61554C1.45301 6.93356 2.31893 7.0749 3.61781 7.05723C3.8949 7.05723 4.34518 7.03957 4.96864 7.00423L6.49266 6.93356C8.64014 6.89823 10.1642 6.84522 11.0474 6.79222L10.3027 7.83461C9.86975 8.34697 9.24628 8.84166 8.43232 9.28335C7.72227 9.68971 7.47981 9.91939 7.32394 10.4141C7.20271 10.8204 7.30662 11.1738 7.60104 11.5095C7.79154 11.7392 8.15523 11.8805 8.67478 11.9688C8.96919 12.0395 9.38483 11.9865 9.38483 11.8452C9.38483 11.6508 9.47142 11.4918 9.64461 11.3858C9.80047 11.2975 10.2334 10.9618 10.9781 10.3787C11.7228 9.77805 12.329 9.26569 12.7966 8.824C13.1083 8.52365 13.4373 8.15263 13.7664 7.69327C14.0954 7.21624 14.3206 6.86289 14.4245 6.61554C14.4938 6.45653 14.5111 6.15619 14.4938 5.74983C14.4764 5.32581 14.4245 5.02546 14.3206 4.86645C14.234 4.74278 14.0088 4.53076 13.6105 4.24808C13.2122 3.94773 12.9351 3.71805 12.7792 3.55904C12.5714 3.34703 12.2597 2.97601 11.8267 2.46365L11.0474 1.52727C10.5798 0.979572 10.0083 0.555548 9.29824 0.219863C8.86528 0.00785256 8.2245 -0.0628181 8.034 0.0608547C7.63567 0.325869 7.46249 0.643886 7.54908 0.979572C7.70495 1.58027 7.80886 1.91596 7.89545 1.98663C7.98204 2.07496 8.17254 2.1103 8.44964 2.1103L9.40215 2.94068C9.62729 3.15269 10.0429 3.61205 10.6491 4.30108C9.47142 4.44243 8.6055 4.5131 8.034 4.5131Z"
+                    fill="currentColor" />
+                </svg></button>
+            </div>
+          </div>
+        </template>
+        <!-- ✅ STEP 3: Family Details + Medical Needs -->
+        <template if:true={showStep3}>
+          <div class="tab-container">
+            <h2 class="section-title">Family Details</h2>
+            <p class="requiredPage1"><span class="asterisk">*</span> Required Fields</p>
+            <template for:each={selectedContacts} for:item="contact">
+              <div key={contact.Id}>
+                <div class="profile-image">
+                  <!-- Display contact's image dynamically -->
+                  <img src={contact.imageUrl} alt={contact.Name} />
+                </div>
+                <!-- Title -->
+                <h2 class="form-title">Please Confirm {contact.Name}’s Details</h2>
+                <!-- Swimming Ability Dropdown -->
+                <div class="form-group">
+                  <label for="swim" class="required-label">
+                    <span class="asterisk">*</span> Swimming Ability
+                  </label>
+                  <lightning-combobox name="swim" value={contact.Swimming_Ability__c} options={swimOptions}
+                    onchange={handleSwimAbilityChange} variant="label-hidden" required></lightning-combobox>
+                </div>
+                <!-- T-shirt Size Dropdown -->
+                <div class="form-group">
+                  <label for="shirt" class="required-label">
+                    <span class="asterisk">*</span> T–shirt Size
+                  </label>
+                  <lightning-combobox value={contact.Shirt_Size__c} options={shirtOptions}
+                    onchange={handleShirtSizeChange} variant="label-hidden" required>
+                  </lightning-combobox>
+                </div>
+                <!-- Special Celebration Textarea -->
+                <div class="form-group">
+                  <label for="celebrate">Is there something special to celebrate? Tell us below:</label>
+                  <textarea rows="3" class="textarea"
+                    onchange={handleSpecial}> {btnConfirmdata.specialCelebration}</textarea>
+                </div>
+                <h3 style="font-size: 1.2em; font-weight: 700; margin-top: 20px; margin-bottom: 20px;">Dietary and
+                  Additional Care Requirements</h3>
+                <!-- Q1: Daily Support -->
+                <div class="form-group">
+                  <label class="required-label">
+                    <span class="asterisk">*</span> Does {contact.Name} require additional support for daily routines?
+                  </label>
+                  <div class="custom-radio-group">
+                    <label class="custom-radio">
+                      <input data-member-id={contact.Id} type="radio" name={contact.Id} value="yes"
+                        checked={contact.isAdditionalSupportYes} onchange={handleRadioChangeBehavior} />
+                      <span>Yes</span>
+                    </label>
+                    <label class="custom-radio">
+                      <input data-member-id={contact.Id} type="radio" name={contact.Id} value="no"
+                        checked={contact.isAdditionalSupportNo} onchange={handleRadioChangeBehavior} />
+                      <span>No</span>
+                    </label>
+                  </div>
+                  <div if:true={contact.isAdditionalSupportYes}>
+                    <div class="form-group">
+                      <label class="required-label">
+                        <span class="asterisk">*</span>
+                        Please select which behaviours {contact.Name} requires support for
+                      </label>
+                      <div class="checbox-group">
+                        <template for:each={additionalSupport} for:item="support">
+                          <label key={additionalSupport.value} class="styled-checkbox">
+                            <input class="supportvals" value={contact.AC_Additional_Support_Routines__c}
+                              data-member-id={contact.Id} type="checkbox" onchange={handleSupportValue} />
+                            {support.label}
+                          </label>
+                        </template>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- <template if:true={isYesCheckedBehavior}>
+                  <div class="form-group">
+                    <label class="required-label">
+                      <span class="asterisk">*</span> Please select which additional support for daily routines David
+                      requires
+                    </label>
+                    <div class="checkbox-group">
+                      <label class="styled-checkbox">
+                        <input type="checkbox" name="support" value="mealTime" /> Meal Time
+                      </label>
+                      <label class="styled-checkbox">
+                        <input type="checkbox" name="support" value="bedtime" /> Bedtime
+                      </label>
+                      <label class="styled-checkbox">
+                        <input type="checkbox" name="support" value="hygiene" /> Hygiene
+                      </label>
+                      <label class="styled-checkbox">
+                        <input type="checkbox" name="support" value="activity" /> Activity Restrictions
+                      </label>
+                      <label class="styled-checkbox">
+                        <input type="checkbox" name="support" value="other" /> Other
+                      </label>
+                    </div>
+                  </div>
+                </template> -->
+                <!-- Q3: Behavioural Support -->
+                <!-- Radio question -->
+                <div class="form-group">
+                  <label class="required-label">
+                    <span class="asterisk">*</span>
+                    Does {contact.Name} have any behavioural support needs we should be aware of?
+                  </label>
+                  <div class="custom-radio-group">
+                    <label class="custom-radio">
+                      <input type="radio" name={getName} value="yes" checked={contact.isBehaviourSupportYes}
+                        onchange={handleBehaviorNeedsYesNo} data-member-id={contact.Id} />
+                      <span>Yes</span>
+                    </label>
+                    <label class="custom-radio">
+                      <input type="radio" name={getName} value="no" checked={contact.isBehaviourSupportNo}
+                        onchange={handleBehaviorNeedsYesNo} data-member-id={contact.Id} />
+                      <span>No</span>
+                    </label>
+                  </div>
+                </div>
+                <template if:true={contact.isBehaviourSupportYes}>
+                  <div class="form-group">
+                    <label class="required-label">
+                      <span class="asterisk">*</span>
+                      Please select which behaviours {contact.Name} requires support for
+                    </label>
+                    <div class="checkbox-group">
+                      <template for:each={behaviourSupport} for:item="behaviour">
+                        <label key={behaviour.value} class="styled-checkbox">
+                          <input class="behaviourvals" data-member-id={contact.Id} type="checkbox"
+                            value={behaviour.AC_Behaviours_Requiring_Support__c} onchange={handlebehaviourvalue} />
+                          {behaviour.label}
+                        </label>
+                      </template>
+                    </div>
+                    <!-- “Other” text only when Other is checked -->
+                    <template if:true={showBehaviourOther}>
+                      <div class="mt-8">
+                        <input type="text" placeholder="Please specify other behaviour support"
+                          value={btnConfirmdata.AC_Behavioural_Support_Other__c} oninput={handleBehaviourOtherChange} />
+                      </div>
+                    </template>
+                  </div>
+                </template>
+                <!-- Food Allergy Question -->
+                <div style="margin-top: 30px;">
+                  <label
+                    style="font-weight: 600; font-size: 14px; color: #001F34; display: block; margin-bottom: 10px;">
+                    <span style="color: red;">*</span> Does {contact.Name} have any food allergies or dietary
+                    requirements?
+                  </label>
+                  <div class="custom-radio-group">
+                    <label class="custom-radio">
+                      <input data-member-id={contact.Id} type="radio" name={getName} value="yes"
+                        checked={contact.hasdietneedsyes} onchange={handleRadioChangeFood} />
+                      <span>Yes</span>
+                    </label>
+                    <label class="custom-radio">
+                      <input data-member-id={contact.Id} type="radio" name={getName} value="no"
+                        checked={contact.hasdietneedsno} onchange={handleRadioChangeFood} />
+                      <span>No</span>
+                    </label>
+                  </div>
+                  <!-- Display Dietary Requirements as Pills -->
+                  <template if:true={contact.hasdietneedsyes}>
+                    <div
+                      style="display: flex; flex-wrap: wrap; gap: 10px; border: 1px solid #e0e0e0; border-radius: 8px; padding: 10px; margin-top: 10px;">
+                      <template for:each={contact.dietList} for:item="item">
+                        <div key={item.id}
+                          style="background: #f4f4f4; border-radius: 999px; padding: 6px 12px; display: flex; align-items: center; gap: 5px;">
+                          <span>🛈 {item.dietDescription}</span>
+                          <span data-member-id={contact.Id} style="cursor: pointer;" data-id={item.id} onclick={removediet_specialItem}>✖</span>
+                        </div>
+                      </template>
+                    </div>
+                  </template>
+                </div>
+                <!-- Add Button -->
+                <button data-member-id={contact.Id}
+                  style="margin-top: 12px; background: none; border: 1px solid #001F34; color: #001F34; border-radius: 6px; padding: 6px 14px; cursor: pointer; font-weight: 600; border-radius: 20px; width: 20%; font-size: 18px;"
+                  onclick={openDietarypopup}>+ Add</button>
+                <!-- Popup Modal -->
+                <template if:true={showPopup}>
+                  <div class="popup-backdrop"></div>
+                  <div class="popup-modal">
+                    <!-- Close button (top-right corner) -->
+                    <button class="popup-close" onclick={closePopup}>✕</button>
+                    <!-- Header -->
+                    <h3 class="popup-title">Food/Dietary Requirement</h3>
+                    <!-- Dropdown -->
+                    <label class="popup-label">Select a food allergy or dietary requirement</label>
+                    <lightning-combobox value={dietDescription} options={diet} placeholder="Select"
+                      onchange={handleDietDescriptionChange} class="popup-combobox" data-member-id={contact.Id}>
+                    </lightning-combobox>
+                    <!-- Checkbox -->
+                    <div class="popup-checkbox">
+                      <lightning-input type="checkbox" label="Causes an anaphylactic reaction?" checked={isAnaphylactic}
+                        onchange={handleAnaphylacticChange}>
+                      </lightning-input>
+                    </div>
+                    <!-- Textarea -->
+                    <label class="popup-label">Any extra notes on this requirement?</label>
+                    <lightning-textarea value={dietComment} onchange={handleDietCommentChange} class="popup-textarea">
+                    </lightning-textarea>
+                    <!-- Button -->
+                    <div class="popup-button-container">
+                      <button class="popup-add-btn" onclick={handleSave}>+ Add</button>
+                    </div>
+                  </div>
+                </template>
+                <!-- Non-Food Allergy Question -->
+                <div style="margin-top: 30px;">
+                  <label
+                    style="font-weight: 600; font-size: 14px; color: #001F34; display: block; margin-bottom: 10px;">
+                    <span style="color: red;">*</span> Does {contact.Name} have any non-food related allergies?
+                  </label>
+                  <div class="custom-radio-group">
+                    <label class="custom-radio">
+                      <input data-member-id={contact.Id} type="radio" name={getName} value="yes"
+                        checked={contact.hasspecialneedsyes} onchange={handleRadioChangeNonFood} />
+                      <span>Yes</span>
+                    </label>
+                    <label class="custom-radio">
+                      <input type="radio" data-member-id={contact.Id} name={getName} value="no"
+                        checked={contact.hasspecialneedsno} onchange={handleRadioChangeNonFood} />
+                      <span>No</span>
+                    </label>
+                  </div>
+                  <template if:true={contact.hasspecialneedsyes}>
+                    <div
+                      style="display: flex; flex-wrap: wrap; gap: 10px; border: 1px solid #e0e0e0; border-radius: 8px; padding: 10px; margin-top: 10px;">
+                      <template for:each={contact.needList} for:item="item">
+                        <div key={item.id}
+                          style="background: #f4f4f4; border-radius: 999px; padding: 6px 12px; display: flex; align-items: center; gap: 5px;">
+                          <span>🛈 {item.specNeedDescription}</span>
+                          <span data-member-id={contact.Id} style="cursor: pointer;" data-id={item.id}
+                            onclick={removediet_specialItem}>✖</span>
+                        </div>
+                      </template>
+                    </div>
+                  </template>
+                  <button data-member-id={contact.Id}
+                    style="margin-top: 12px; background: none; border: 1px solid #001F34; color: #001F34; border-radius: 20px; padding: 6px 14px; cursor: pointer; font-weight: 600; width: 20%; font-size: 18px;"
+                    onclick={openSpecialPopup}>+ Add
+                  </button>
+                  <!-- Popup Modal -->
+                  <template if:true={showSpecialPopup}>
+                    <div class="popup-backdrop"></div>
+                    <div class="popup-modal">
+                      <!-- Close -->
+                      <button class="popup-close" onclick={closeSpecialPopup}>✕</button>
+                      <!-- Header -->
+                      <h3 class="popup-title">Other Requirement</h3>
+                      <!-- Description (uses your specNeedsPick) -->
+                      <label class="popup-label">Choose a non-food allergy requirement</label>
+                      <lightning-combobox value={newSpecNeedDescription} options={specNeedsPick} placeholder="Select"
+                        onchange={handleSpecialDescChange} class="popup-combobox">
+                      </lightning-combobox>
+                      <!-- Optional: anaphylactic checkbox (if you want to store it) -->
+                      <div class="popup-checkbox">
+                        <lightning-input type="checkbox" label="Causes an anaphylactic reaction?"
+                          checked={newSpecNeedAnaphylactic} onchange={handleSpecialAnaphylacticChange}>
+                        </lightning-input>
+                      </div>
+                      <!-- Comment -->
+                      <label class="popup-label">Any extra notes on this requirement?</label>
+                      <lightning-textarea value={newSpecNeedComment} onchange={handleSpecialCommentChange}
+                        class="popup-textarea">
+                      </lightning-textarea>
+                      <!-- Add -->
+                      <div class="popup-button-container">
+                        <button class="popup-add-btn" onclick={saveSpecialNeed}>+ Add</button>
+                      </div>
+                    </div>
+                  </template>
+                  <h2 class="form-title">Medical Requirements</h2>
+                  <!-- Health & Additional Care Requirements -->
+                  <div style="margin-bottom: 16px;display:none;">
+                    <label style="font-weight: 600; color: #001F34;">
+                      <span style="color: red;">*</span> Does {contact.Name} have any health and additional care
+                      requirements?
+                    </label>
+                    <div class="custom-radio-group">
+                      <label class="custom-radio">
+                        <input type="radio" name="healthCheck" value="yes" checked={isYesCheckedHealth}
+                          onchange={handleRadioChangeHealth} />
+                        <span>Yes</span>
+                      </label>
+                      <label class="custom-radio">
+                        <input type="radio" name="healthCheck" value="no" checked={isNoCheckedHealth}
+                          onchange={handleRadioChangeHealth} />
+                        <span>No</span>
+                      </label>
+                    </div>
+                  </div>
+                  <!-- Over-the-counter medication permission -->
+                  <div style="margin-bottom: 16px;">
+                    <label style="font-weight: 600; color: #001F34;">
+                      <span style="color: red;">*</span> Do you give permission for Camp Quality to administer
+                      over-the-counter medication without consultation with you first?
+                    </label>
+                    <div class="custom-radio-group">
+                      <label class="custom-radio">
+                        <input data-member-id={contact.Id} type="radio" name={getName} value="yes"
+                          checked={contact.isotcStandardYes} onchange={handleRadioChangeMed} />
+                        <span>Yes</span>
+                      </label>
+                      <label class="custom-radio">
+                        <input data-member-id={contact.Id} type="radio" name={getName} value="no"
+                          checked={contact.isotcStandardNo} onchange={handleRadioChangeMed} />
+                        <span>No</span>
+                      </label>
+                    </div>
+                    <p style="font-size: 12px; color: #5e5e5e; margin-top: 6px;">
+                      🛈 Over-the-counter medication includes paracetamol, Panadol, throat lozenges, Strepsils,
+                      anti-inflammatories, antiseptic, antihistamines, diarrhea relief
+                    </p>
+                  </div>
+                  <!-- Textarea comment -->
+                  <div style="margin-bottom: 20px;">
+                    <label style="font-weight: 600; color: #001F34;">Any comment on over-the-counter medications
+                      above</label>
+                    <textarea
+                      style="width: 100%; padding: 10px; font-size: 14px; border: 1px solid #ccc; border-radius: 5px;"></textarea>
+                  </div>
+                  <!-- Patient Treatment -->
+                  <div style="margin-bottom: 16px;">
+                    <label style="font-weight: 600; color: #001F34;">
+                      <span style="color: red;">*</span> Is {contact.Name} a patient, and are they currently undergoing
+                      treatment?
+                    </label>
+                    <div class="custom-radio-group">
+                      <label class="custom-radio">
+                        <input data-member-id={contact.Id} type="radio" name={getName} value="yes"
+                          checked={contact.isCurrentTreatmentYes} onchange={handleRadioChangeTreatment} />
+                        <span>Yes</span>
+                      </label>
+                      <label class="custom-radio">
+                        <input data-member-id={contact.Id} type="radio" name={getName} value="no"
+                          checked={contact.isCurrentTreatmentNo} onchange={handleRadioChangeTreatment} />
+                        <span>No</span>
+                      </label>
+                    </div>
+                  </div>
+                  <!-- Central Line -->
+                  <div style="margin-bottom: 16px;">
+                    <label style="font-weight: 600; color: #001F34;">
+                      <span style="color: red;">*</span> Does {contact.Name} have a central line?
+                    </label>
+                    <div class="custom-radio-group">
+                      <label class="custom-radio">
+                        <input data-member-id={contact.Id} type="radio" name={getName} value="yes"
+                          checked={contact.iscentralLineYes} onchange={handleRadioChangeCentral} />
+                        <span>Yes</span>
+                      </label>
+                      <label class="custom-radio">
+                        <input data-member-id={contact.Id} type="radio" name={getName} value="no"
+                          checked={contact.iscentralLineNo} onchange={handleRadioChangeCentral} />
+                        <span>No</span>
+                      </label>
+                    </div>
+                  </div>
+                  <!-- Portacath -->
+                  <div style="margin-bottom: 16px;">
+                    <label style="font-weight: 600; color: #001F34;">
+                      <span style="color: red;">*</span> Does {contact.Name} have a portacath?
+                    </label>
+                    <div class="custom-radio-group">
+                      <label class="custom-radio">
+                        <input data-member-id={contact.Id} type="radio" name={getName} value="yes"
+                          checked={contact.isprotacathYes} onchange={handleRadioChangePort} />
+                        <span>Yes</span>
+                      </label>
+                      <label class="custom-radio">
+                        <input data-member-id={contact.Id} type="radio" name={getName} value="no"
+                          checked={contact.isprotacathNo} onchange={handleRadioChangePort} />
+                        <span>No</span>
+                      </label>
+                    </div>
+                  </div>
+                  <!-- Medication Required During the Event -->
+                  <div style="margin-bottom: 20px;">
+                    <label style="font-weight: 600; color: #001F34;">
+                      <span style="color: red;">*</span> Will {contact.Name} require any medication or vitamins during
+                      the event?
+                    </label>
+                    <div class="custom-radio-group">
+                      <label class="custom-radio">
+                        <input data-member-id={contact.Id} type="radio" name={getName} value="yes"
+                          checked={contact.isRequiresMedsYes} onchange={handleRadioChangeMeds} />
+                        <span>Yes</span>
+                      </label>
+                      <label class="custom-radio">
+                        <input data-member-id={contact.Id} type="radio" name={getName} value="no"
+                          checked={contact.isRequiresMedsNo} onchange={handleRadioChangeMeds} />
+                        <span>No</span>
+                      </label>
+                    </div>
+                    <p style="font-size: 12px; color: #5e5e5e; margin-top: 6px;">
+                      🛈 This includes asthma puffers and EpiPens
+                    </p>
+                  </div>
+                  <!-- Medication Selection -->
+                  <template if:true={contact.isRequiresMedsYes}>
+                  <div style="margin-bottom: 20px;">
+                     <label style="font-weight: 600; color: #001F34;">
+                      <span style="color: red;">*</span> Please select which medications {contact.Name} requires
+                    </label>
+                    <div class="checkbox-group">
+                      <template for:each={medicalOptions} for:item="medication">
+                        <label key={medication.value} class="styled-checkbox">
+                          <input data-member-id={contact.Id} type="checkbox"
+                          onchange={handlemedicaloptions} />
+                          {medication.label}
+                        </label>
+                      </template>
+                    </div>
+                    <div class="checkbox-group" style="display:none;">
+                      <label class="styled-checkbox">
+                        <input type="checkbox" value="websterPreferred" />
+                        Medication in a Webster-Pak (preferred)
+                      </label>
+                      <label class="styled-checkbox">
+                        <input type="checkbox" value="originalPackaging" />
+                        Medication in original packaging
+                      </label>
+                      <label class="styled-checkbox">
+                        <input type="checkbox" value="epipen" />
+                        Epipen
+                      </label>
+                      <label class="styled-checkbox">
+                        <input type="checkbox" value="puffer" />
+                        Asthma – Puffer / medication
+                      </label>
+                      <label class="styled-checkbox">
+                        <input type="checkbox" value="vitaminWebster" />
+                        Vitamins in a Webster-Pak (preferred)
+                      </label>
+                      <label class="styled-checkbox">
+                        <input type="checkbox" value="vitaminOriginal" />
+                        Vitamins in original packaging
+                      </label>
+                    </div>
+                  </div>
+                  </template>
+                  <!-- Webster-Pak Explanation -->
+                  <div style="margin-bottom: 16px;">
+                    <p style="font-weight: 600; font-size: 14px; color: #001F34;">🛈 Medication prepared in a
+                      Webster-Pak is
+                      organised through your pharmacist:</p>
+                    <p style="font-size: 13px; line-height: 1.5; color: #444;">
+                      Webster-Paks (also known as dosette boxes) can be prepared and sealed by your local pharmacist or
+                      hospital pharmacy. Each pack must include clear dosage instructions.
+                    </p>
+                    <p style="font-size: 13px; line-height: 1.5; color: #444;">
+                      For asthma puffers and EpiPens, a signed Asthma or Anaphylaxis Management/Action Plan is required.
+                      This plan must be submitted to the Camp Quality office before camp and must also accompany the
+                      medication to camp. Webster-Paks can be prepared and sealed by your local pharmacist or hospital
+                      pharmacy. Failure to do so may result in your child’s acceptance being withdrawn.
+                    </p>
+                  </div>
+                  <!-- Original Packaging Explanation -->
+                  <div style="margin-bottom: 16px;">
+                    <p style="font-weight: 600; font-size: 14px; color: #001F34;">🛈 Medication in its original
+                      packaging
+                      with the dosage and child's name:</p>
+                    <p style="font-size: 13px; line-height: 1.5; color: #444; margin-bottom: 25px">
+                      Please include one brick if required. For this option you will need to get your doctor to complete
+                      the
+                      Doctor’s Consent and Medication Chart for medications, vitamins and puffers/puffers without a
+                      signed
+                      management plan. This form will be emailed to you or is available upon request.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </template>
+            <div class="button-group">
+              <button class="prev-button" onclick={goToStep2}><svg class="reverse-arrow" width="1em" height="1em"
+                  viewBox="0 0 15 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M8.034 4.5131C7.84349 4.5131 7.44517 4.5131 6.80439 4.49543C6.18093 4.47776 5.69602 4.47776 5.36697 4.47776C4.95132 4.47776 4.27591 4.47776 3.35803 4.46009C2.44016 4.44243 1.86865 4.42476 1.6262 4.42476C0.916142 4.42476 0.483182 4.90178 0.500501 5.30814C0.535138 5.96184 0.708321 6.40353 1.00273 6.61554C1.45301 6.93356 2.31893 7.0749 3.61781 7.05723C3.8949 7.05723 4.34518 7.03957 4.96864 7.00423L6.49266 6.93356C8.64014 6.89823 10.1642 6.84522 11.0474 6.79222L10.3027 7.83461C9.86975 8.34697 9.24628 8.84166 8.43232 9.28335C7.72227 9.68971 7.47981 9.91939 7.32394 10.4141C7.20271 10.8204 7.30662 11.1738 7.60104 11.5095C7.79154 11.7392 8.15523 11.8805 8.67478 11.9688C8.96919 12.0395 9.38483 11.9865 9.38483 11.8452C9.38483 11.6508 9.47142 11.4918 9.64461 11.3858C9.80047 11.2975 10.2334 10.9618 10.9781 10.3787C11.7228 9.77805 12.329 9.26569 12.7966 8.824C13.1083 8.52365 13.4373 8.15263 13.7664 7.69327C14.0954 7.21624 14.3206 6.86289 14.4245 6.61554C14.4938 6.45653 14.5111 6.15619 14.4938 5.74983C14.4764 5.32581 14.4245 5.02546 14.3206 4.86645C14.234 4.74278 14.0088 4.53076 13.6105 4.24808C13.2122 3.94773 12.9351 3.71805 12.7792 3.55904C12.5714 3.34703 12.2597 2.97601 11.8267 2.46365L11.0474 1.52727C10.5798 0.979572 10.0083 0.555548 9.29824 0.219863C8.86528 0.00785256 8.2245 -0.0628181 8.034 0.0608547C7.63567 0.325869 7.46249 0.643886 7.54908 0.979572C7.70495 1.58027 7.80886 1.91596 7.89545 1.98663C7.98204 2.07496 8.17254 2.1103 8.44964 2.1103L9.40215 2.94068C9.62729 3.15269 10.0429 3.61205 10.6491 4.30108C9.47142 4.44243 8.6055 4.5131 8.034 4.5131Z"
+                    fill="currentColor" />
+                </svg> Prev</button>
+              <button class="next-button" onclick={goToStep4}>Next <svg width="1em" height="1em" viewBox="0 0 15 12"
+                  fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M8.034 4.5131C7.84349 4.5131 7.44517 4.5131 6.80439 4.49543C6.18093 4.47776 5.69602 4.47776 5.36697 4.47776C4.95132 4.47776 4.27591 4.47776 3.35803 4.46009C2.44016 4.44243 1.86865 4.42476 1.6262 4.42476C0.916142 4.42476 0.483182 4.90178 0.500501 5.30814C0.535138 5.96184 0.708321 6.40353 1.00273 6.61554C1.45301 6.93356 2.31893 7.0749 3.61781 7.05723C3.8949 7.05723 4.34518 7.03957 4.96864 7.00423L6.49266 6.93356C8.64014 6.89823 10.1642 6.84522 11.0474 6.79222L10.3027 7.83461C9.86975 8.34697 9.24628 8.84166 8.43232 9.28335C7.72227 9.68971 7.47981 9.91939 7.32394 10.4141C7.20271 10.8204 7.30662 11.1738 7.60104 11.5095C7.79154 11.7392 8.15523 11.8805 8.67478 11.9688C8.96919 12.0395 9.38483 11.9865 9.38483 11.8452C9.38483 11.6508 9.47142 11.4918 9.64461 11.3858C9.80047 11.2975 10.2334 10.9618 10.9781 10.3787C11.7228 9.77805 12.329 9.26569 12.7966 8.824C13.1083 8.52365 13.4373 8.15263 13.7664 7.69327C14.0954 7.21624 14.3206 6.86289 14.4245 6.61554C14.4938 6.45653 14.5111 6.15619 14.4938 5.74983C14.4764 5.32581 14.4245 5.02546 14.3206 4.86645C14.234 4.74278 14.0088 4.53076 13.6105 4.24808C13.2122 3.94773 12.9351 3.71805 12.7792 3.55904C12.5714 3.34703 12.2597 2.97601 11.8267 2.46365L11.0474 1.52727C10.5798 0.979572 10.0083 0.555548 9.29824 0.219863C8.86528 0.00785256 8.2245 -0.0628181 8.034 0.0608547C7.63567 0.325869 7.46249 0.643886 7.54908 0.979572C7.70495 1.58027 7.80886 1.91596 7.89545 1.98663C7.98204 2.07496 8.17254 2.1103 8.44964 2.1103L9.40215 2.94068C9.62729 3.15269 10.0429 3.61205 10.6491 4.30108C9.47142 4.44243 8.6055 4.5131 8.034 4.5131Z"
+                    fill="currentColor" />
+                </svg></button>
+            </div>
+          </div>
+        </template>
+        <template if:true={showStep4}>
+          <div class="tab-container">
+            <!-- Section Title -->
+            <h2 class="column-title">Event Transportation</h2>
+            <p style="font-size: 12px; margin-bottom: 20px;"><span style="color: red;">*</span>Required Fields</p>
+            <!-- Transport to Event -->
+            <label style="font-weight: 600; font-size: 14px; color: #001F34;">
+              <span style="color: red;">*</span> Do you require transportation to the event?
+            </label>
+            <div style="margin: 8px 0 16px 0; display: flex; align-items: center;">
+              <input type="checkbox" id="transportToEvent" checked={pickuptransportRequired} onchange={pickuplocation}
+                style="accent-color: #FFD400; width: 18px; height: 18px; margin-right: 8px;" />
+              <label for="transportToEvent" style="font-size: 14px; color: #001F34; margin: 0;">
+                Yes
+              </label>
+            </div>
+            <template if:true={pickuptransportRequired}>
+              <label style="font-weight: 600; font-size: 14px; color: #001F34;">
+                <span style="color: red;">*</span> Pickup location
+              </label>
+              <lightning-combobox options={transportlocations} onchange={handletransport}
+                value={pickuplocationValue}></lightning-combobox>
+            </template>
+            <!-- Transport from Event -->
+            <label style="font-weight: 600; font-size: 14px; color: #001F34;">
+              Do you require transportation home from the event?
+            </label>
+            <div style="margin: 8px 0 16px 0; display: flex; align-items: center;">
+              <input type="checkbox" id="transportToEvent1" checked={droptransportRequired} onchange={droplocation}
+                style="accent-color: #FFD400; width: 18px; height: 18px; margin-right: 8px;" />
+              <label for="transportToEvent" style="font-size: 14px; color: #001F34; margin: 0;">
+                Yes
+              </label>
+            </div>
+            <!-- Dropoff Location -->
+            <template if:true={droptransportRequired}>
+              <label style="font-weight: 600; font-size: 14px; color: #001F34;">
+                <span style="color: red;">*</span> Dropoff location
+              </label>
+              <lightning-combobox options={droplocations} onchange={handledrop}
+                value={droplocationValue}></lightning-combobox>
+            </template>
+            <!-- Comments -->
+            <label style="font-weight: 600; font-size: 14px; color: #001F34;">
+              Any comments on transportation to and from the event?
+            </label>
+            <textarea
+              style="width: 100%; min-height: 80px; padding: 10px; border-radius: 8px; border: 1px solid #ccc; margin-top: 8px; font-size: 14px; margin-bottom: 10px;"></textarea>
+            <div class="button-group">
+              <button class="prev-button" onclick={goToStep3}><svg class="reverse-arrow" width="1em" height="1em"
+                  viewBox="0 0 15 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M8.034 4.5131C7.84349 4.5131 7.44517 4.5131 6.80439 4.49543C6.18093 4.47776 5.69602 4.47776 5.36697 4.47776C4.95132 4.47776 4.27591 4.47776 3.35803 4.46009C2.44016 4.44243 1.86865 4.42476 1.6262 4.42476C0.916142 4.42476 0.483182 4.90178 0.500501 5.30814C0.535138 5.96184 0.708321 6.40353 1.00273 6.61554C1.45301 6.93356 2.31893 7.0749 3.61781 7.05723C3.8949 7.05723 4.34518 7.03957 4.96864 7.00423L6.49266 6.93356C8.64014 6.89823 10.1642 6.84522 11.0474 6.79222L10.3027 7.83461C9.86975 8.34697 9.24628 8.84166 8.43232 9.28335C7.72227 9.68971 7.47981 9.91939 7.32394 10.4141C7.20271 10.8204 7.30662 11.1738 7.60104 11.5095C7.79154 11.7392 8.15523 11.8805 8.67478 11.9688C8.96919 12.0395 9.38483 11.9865 9.38483 11.8452C9.38483 11.6508 9.47142 11.4918 9.64461 11.3858C9.80047 11.2975 10.2334 10.9618 10.9781 10.3787C11.7228 9.77805 12.329 9.26569 12.7966 8.824C13.1083 8.52365 13.4373 8.15263 13.7664 7.69327C14.0954 7.21624 14.3206 6.86289 14.4245 6.61554C14.4938 6.45653 14.5111 6.15619 14.4938 5.74983C14.4764 5.32581 14.4245 5.02546 14.3206 4.86645C14.234 4.74278 14.0088 4.53076 13.6105 4.24808C13.2122 3.94773 12.9351 3.71805 12.7792 3.55904C12.5714 3.34703 12.2597 2.97601 11.8267 2.46365L11.0474 1.52727C10.5798 0.979572 10.0083 0.555548 9.29824 0.219863C8.86528 0.00785256 8.2245 -0.0628181 8.034 0.0608547C7.63567 0.325869 7.46249 0.643886 7.54908 0.979572C7.70495 1.58027 7.80886 1.91596 7.89545 1.98663C7.98204 2.07496 8.17254 2.1103 8.44964 2.1103L9.40215 2.94068C9.62729 3.15269 10.0429 3.61205 10.6491 4.30108C9.47142 4.44243 8.6055 4.5131 8.034 4.5131Z"
+                    fill="currentColor" />
+                </svg> Prev</button>
+              <button class="next-button" onclick={goToStep5}>Next <svg width="1em" height="1em" viewBox="0 0 15 12"
+                  fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M8.034 4.5131C7.84349 4.5131 7.44517 4.5131 6.80439 4.49543C6.18093 4.47776 5.69602 4.47776 5.36697 4.47776C4.95132 4.47776 4.27591 4.47776 3.35803 4.46009C2.44016 4.44243 1.86865 4.42476 1.6262 4.42476C0.916142 4.42476 0.483182 4.90178 0.500501 5.30814C0.535138 5.96184 0.708321 6.40353 1.00273 6.61554C1.45301 6.93356 2.31893 7.0749 3.61781 7.05723C3.8949 7.05723 4.34518 7.03957 4.96864 7.00423L6.49266 6.93356C8.64014 6.89823 10.1642 6.84522 11.0474 6.79222L10.3027 7.83461C9.86975 8.34697 9.24628 8.84166 8.43232 9.28335C7.72227 9.68971 7.47981 9.91939 7.32394 10.4141C7.20271 10.8204 7.30662 11.1738 7.60104 11.5095C7.79154 11.7392 8.15523 11.8805 8.67478 11.9688C8.96919 12.0395 9.38483 11.9865 9.38483 11.8452C9.38483 11.6508 9.47142 11.4918 9.64461 11.3858C9.80047 11.2975 10.2334 10.9618 10.9781 10.3787C11.7228 9.77805 12.329 9.26569 12.7966 8.824C13.1083 8.52365 13.4373 8.15263 13.7664 7.69327C14.0954 7.21624 14.3206 6.86289 14.4245 6.61554C14.4938 6.45653 14.5111 6.15619 14.4938 5.74983C14.4764 5.32581 14.4245 5.02546 14.3206 4.86645C14.234 4.74278 14.0088 4.53076 13.6105 4.24808C13.2122 3.94773 12.9351 3.71805 12.7792 3.55904C12.5714 3.34703 12.2597 2.97601 11.8267 2.46365L11.0474 1.52727C10.5798 0.979572 10.0083 0.555548 9.29824 0.219863C8.86528 0.00785256 8.2245 -0.0628181 8.034 0.0608547C7.63567 0.325869 7.46249 0.643886 7.54908 0.979572C7.70495 1.58027 7.80886 1.91596 7.89545 1.98663C7.98204 2.07496 8.17254 2.1103 8.44964 2.1103L9.40215 2.94068C9.62729 3.15269 10.0429 3.61205 10.6491 4.30108C9.47142 4.44243 8.6055 4.5131 8.034 4.5131Z"
+                    fill="currentColor" />
+                </svg></button>
+            </div>
+          </div>
+        </template>
+        <template if:true={showStep5}>
+          <!-- Step 5: Medical Needs & Emergency Contact -->
+
+          <!-- Medical Needs -->
+          <div class="tab-container">
+            <h2 class="column-title">Medical Needs</h2>
+            <p style="font-size: 12px; margin-bottom: 20px;"><span style="color: red;">*</span>Required Fields</p>
+
+            <label style="font-size: 14px; color: #001F34; font-weight: 600;">
+              <span style="color: red;">*</span> Is any member of the family on, or likely to be on, medical treatment
+              at the time of this event?
+            </label>
+            <div class="custom-radio-group">
+              <label class="custom-radio">
+                <input type="radio" name="medicalTreatment" value="yes" checked={isYesMedicalTreatment}
+                  onchange={handleRadioMedicalTreatment} />
+                <span>Yes</span>
+              </label>
+              <label class="custom-radio">
+                <input type="radio" name="medicalTreatment" value="no" checked={isNoMedicalTreatment}
+                  onchange={handleRadioMedicalTreatment} />
+                <span>No</span>
+              </label>
+            </div></br>
+
+
+            <!-- Emergency Contact -->
+            <div>
+              <h4 style="font-family: 'Poppins SemiBold'; color: #001F34;">Emergency Contact</h4>
+              <p style="font-size: 12px; color: #001F34;">
+                The emergency contact is called as a last resort in case the primary carer and/or other carers are not
+                available.
+                It must be someone outside the household, for example a grandparent or family friend.
+              </p>
+
+              <!-- Name -->
+              <label style="display: block; margin-top: 16px; font-weight: 600; font-size: 14px; color: #001F34;">
+                <span style="color: red;">*</span> Name
+              </label>
+              <input value={emergencyContact.Emergency_Contact__c} type="text"
+                style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ddd;" />
+
+              <!-- Mobile -->
+              <label style="display: block; margin-top: 16px; font-weight: 600; font-size: 14px; color: #001F34;">
+                <span style="color: red;">*</span> Mobile
+              </label>
+              <input value={emergencyContact.Emergency_Contact_Mobile__c} type="text"
+                style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ddd;" />
+
+              <!-- Landline -->
+              <label style="display: block; margin-top: 16px; font-weight: 600; font-size: 14px; color: #001F34;">
+                Landline phone
+              </label>
+              <input value={emergencyContact.Emergency_Contact_Mobile__c} type="text"
+                style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ddd;" />
+
+              <!-- Relationship -->
+              <label style="display: block; margin-top: 16px; font-weight: 600; font-size: 14px; color: #001F34;">
+                <span style="color: red;">*</span> Relationship
+              </label>
+                  <lightning-combobox
+                      name="relationship"
+                      value={selectedValue}
+                      placeholder="Select Relationship"
+                      options={relationshipOptions}
+                      onchange={handleChange}
+                      variant="label-hidden">
+                  </lightning-combobox>
+              <div class="button-group">
+                <button class="prev-button" onclick={goToStep4}><svg class="reverse-arrow" width="1em" height="1em"
+                    viewBox="0 0 15 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M8.034 4.5131C7.84349 4.5131 7.44517 4.5131 6.80439 4.49543C6.18093 4.47776 5.69602 4.47776 5.36697 4.47776C4.95132 4.47776 4.27591 4.47776 3.35803 4.46009C2.44016 4.44243 1.86865 4.42476 1.6262 4.42476C0.916142 4.42476 0.483182 4.90178 0.500501 5.30814C0.535138 5.96184 0.708321 6.40353 1.00273 6.61554C1.45301 6.93356 2.31893 7.0749 3.61781 7.05723C3.8949 7.05723 4.34518 7.03957 4.96864 7.00423L6.49266 6.93356C8.64014 6.89823 10.1642 6.84522 11.0474 6.79222L10.3027 7.83461C9.86975 8.34697 9.24628 8.84166 8.43232 9.28335C7.72227 9.68971 7.47981 9.91939 7.32394 10.4141C7.20271 10.8204 7.30662 11.1738 7.60104 11.5095C7.79154 11.7392 8.15523 11.8805 8.67478 11.9688C8.96919 12.0395 9.38483 11.9865 9.38483 11.8452C9.38483 11.6508 9.47142 11.4918 9.64461 11.3858C9.80047 11.2975 10.2334 10.9618 10.9781 10.3787C11.7228 9.77805 12.329 9.26569 12.7966 8.824C13.1083 8.52365 13.4373 8.15263 13.7664 7.69327C14.0954 7.21624 14.3206 6.86289 14.4245 6.61554C14.4938 6.45653 14.5111 6.15619 14.4938 5.74983C14.4764 5.32581 14.4245 5.02546 14.3206 4.86645C14.234 4.74278 14.0088 4.53076 13.6105 4.24808C13.2122 3.94773 12.9351 3.71805 12.7792 3.55904C12.5714 3.34703 12.2597 2.97601 11.8267 2.46365L11.0474 1.52727C10.5798 0.979572 10.0083 0.555548 9.29824 0.219863C8.86528 0.00785256 8.2245 -0.0628181 8.034 0.0608547C7.63567 0.325869 7.46249 0.643886 7.54908 0.979572C7.70495 1.58027 7.80886 1.91596 7.89545 1.98663C7.98204 2.07496 8.17254 2.1103 8.44964 2.1103L9.40215 2.94068C9.62729 3.15269 10.0429 3.61205 10.6491 4.30108C9.47142 4.44243 8.6055 4.5131 8.034 4.5131Z"
+                      fill="currentColor" />
+                  </svg> Prev</button>
+                <button class="next-button" onclick={goToStep6}>Next <svg width="1em" height="1em" viewBox="0 0 15 12"
+                    fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M8.034 4.5131C7.84349 4.5131 7.44517 4.5131 6.80439 4.49543C6.18093 4.47776 5.69602 4.47776 5.36697 4.47776C4.95132 4.47776 4.27591 4.47776 3.35803 4.46009C2.44016 4.44243 1.86865 4.42476 1.6262 4.42476C0.916142 4.42476 0.483182 4.90178 0.500501 5.30814C0.535138 5.96184 0.708321 6.40353 1.00273 6.61554C1.45301 6.93356 2.31893 7.0749 3.61781 7.05723C3.8949 7.05723 4.34518 7.03957 4.96864 7.00423L6.49266 6.93356C8.64014 6.89823 10.1642 6.84522 11.0474 6.79222L10.3027 7.83461C9.86975 8.34697 9.24628 8.84166 8.43232 9.28335C7.72227 9.68971 7.47981 9.91939 7.32394 10.4141C7.20271 10.8204 7.30662 11.1738 7.60104 11.5095C7.79154 11.7392 8.15523 11.8805 8.67478 11.9688C8.96919 12.0395 9.38483 11.9865 9.38483 11.8452C9.38483 11.6508 9.47142 11.4918 9.64461 11.3858C9.80047 11.2975 10.2334 10.9618 10.9781 10.3787C11.7228 9.77805 12.329 9.26569 12.7966 8.824C13.1083 8.52365 13.4373 8.15263 13.7664 7.69327C14.0954 7.21624 14.3206 6.86289 14.4245 6.61554C14.4938 6.45653 14.5111 6.15619 14.4938 5.74983C14.4764 5.32581 14.4245 5.02546 14.3206 4.86645C14.234 4.74278 14.0088 4.53076 13.6105 4.24808C13.2122 3.94773 12.9351 3.71805 12.7792 3.55904C12.5714 3.34703 12.2597 2.97601 11.8267 2.46365L11.0474 1.52727C10.5798 0.979572 10.0083 0.555548 9.29824 0.219863C8.86528 0.00785256 8.2245 -0.0628181 8.034 0.0608547C7.63567 0.325869 7.46249 0.643886 7.54908 0.979572C7.70495 1.58027 7.80886 1.91596 7.89545 1.98663C7.98204 2.07496 8.17254 2.1103 8.44964 2.1103L9.40215 2.94068C9.62729 3.15269 10.0429 3.61205 10.6491 4.30108C9.47142 4.44243 8.6055 4.5131 8.034 4.5131Z"
+                      fill="currentColor" />
+                  </svg></button>
+              </div>
+            </div>
+          </div>
+        </template>
+        <template if:true={showStep6}>
+          <!-- Photo/Video Permissions Section -->
+          <div class="tab-container">
+            <h3 class="section-heading">Permissions</h3>
+            <p class="required-note"><span style="color: red;">*</span> Required Fields</p>
+
+            <!-- Q1: Internal Photos -->
+            <label class="question-label">
+              <span style="color: red;">*</span> Do you give permission for Camp Quality to take photos and videos of
+              your family during the program, and share them with other families and volunteers who attended via a
+              secure online gallery?
+            </label>
+            <div class="custom-radio-group">
+              <label class="custom-radio">
+                <input type="radio" name={getName} value="yes" checked={isPhotoExternalYes_perm2}
+                  onchange={handlePhotoPermission1} />
+                <span>Yes</span>
+              </label>
+              <label class="custom-radio">
+                <input type="radio" name={getName} value="no" checked={isPhotoExternalNo_perm2}
+                  onchange={handlePhotoPermission1} />
+                <span>No</span>
+              </label>
+            </div></br>
+
+            <!-- Q2: External Usage -->
+            <label class="question-label">
+              <span style="color: red;">*</span> Do you give permission for Camp Quality to use photos and videos of
+              your family externally for up to 3 years to help promote or fundraise for Camp Quality?
+            </label>
+            <div class="custom-radio-group">
+              <label class="custom-radio">
+                <input type="radio" name="photoExternal" value="yes" checked={isPhotoExternalYes_perm}
+                  onchange={handlePhotoPermission2} />
+                <span>Yes</span>
+              </label>
+              <label class="custom-radio">
+                <input type="radio" name={getName} value="no" checked={isPhotoExternalNo_perm}
+                  onchange={handlePhotoPermission2} />
+                <span>No</span>
+              </label>
+            </div></br>
+
+            <!-- Info Note -->
+            <p class="info-note">
+              🛈 These may appear on social media, websites, prints, and other media, and may also be used by Camp
+              Quality’s supporters.
+              <br />
+              For more information about how photos and videos are used, please see our Privacy Policy.
+            </p>
+            <!-- Event Terms Section -->
+            <div style="margin-top: 24px;">
+              <h4 class="section-heading">Agree to Event Terms</h4>
+
+              <!-- Checkbox 1 -->
+              <div style="margin-top: 12px;">
+                <label style="display: flex; align-items: flex-start;">
+                  <span>
+                    I/we agree and understand the behavioural expectations as laid out in the relevant family
+                    <a href="#" style="color: #0050B3;margin-left:.5rem;">Code of Conduct</a>
+                  </span>
+                </label>
+              </div>
+              <div style="margin: 8px 0 16px 0; display: flex; align-items: center;">
+                <input type="checkbox" id="agree"
+                  style="accent-color: #FFD400; width: 18px; height: 18px; margin-right: 8px;" />
+                <label for="transportToEvent" style="font-size: 14px; color: #001F34; margin: 0;">
+                  Yes
+                </label>
+              </div>
+              <!-- Checkbox 2 -->
+              <div style="margin-top: 12px;">
+                <label style="display: flex; align-items: flex-start;">
+                  <span>
+                    I have read, understood and accept the terms of the family
+                    <a href="#" style="color: #0050B3;margin-left:.5rem;">family waiver</a>
+                  </span>
+                </label>
+              </div>
+              <div style="margin: 8px 0 16px 0; display: flex; align-items: center; margin-bottom: 35px;">
+                <input type="checkbox" id="agree1"
+                  style="accent-color: #FFD400; width: 18px; height: 18px; margin-right: 8px; margin: bottom 15px;" />
+                <label for="transportToEvent" style="font-size: 14px; color: #001F34; margin: 0;">
+                  Yes
+                </label>
+              </div>
+
+              <div class="button-group">
+                <button class="prev-button" onclick={goToStep5}><svg class="reverse-arrow" width="1em" height="1em"
+                    viewBox="0 0 15 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M8.034 4.5131C7.84349 4.5131 7.44517 4.5131 6.80439 4.49543C6.18093 4.47776 5.69602 4.47776 5.36697 4.47776C4.95132 4.47776 4.27591 4.47776 3.35803 4.46009C2.44016 4.44243 1.86865 4.42476 1.6262 4.42476C0.916142 4.42476 0.483182 4.90178 0.500501 5.30814C0.535138 5.96184 0.708321 6.40353 1.00273 6.61554C1.45301 6.93356 2.31893 7.0749 3.61781 7.05723C3.8949 7.05723 4.34518 7.03957 4.96864 7.00423L6.49266 6.93356C8.64014 6.89823 10.1642 6.84522 11.0474 6.79222L10.3027 7.83461C9.86975 8.34697 9.24628 8.84166 8.43232 9.28335C7.72227 9.68971 7.47981 9.91939 7.32394 10.4141C7.20271 10.8204 7.30662 11.1738 7.60104 11.5095C7.79154 11.7392 8.15523 11.8805 8.67478 11.9688C8.96919 12.0395 9.38483 11.9865 9.38483 11.8452C9.38483 11.6508 9.47142 11.4918 9.64461 11.3858C9.80047 11.2975 10.2334 10.9618 10.9781 10.3787C11.7228 9.77805 12.329 9.26569 12.7966 8.824C13.1083 8.52365 13.4373 8.15263 13.7664 7.69327C14.0954 7.21624 14.3206 6.86289 14.4245 6.61554C14.4938 6.45653 14.5111 6.15619 14.4938 5.74983C14.4764 5.32581 14.4245 5.02546 14.3206 4.86645C14.234 4.74278 14.0088 4.53076 13.6105 4.24808C13.2122 3.94773 12.9351 3.71805 12.7792 3.55904C12.5714 3.34703 12.2597 2.97601 11.8267 2.46365L11.0474 1.52727C10.5798 0.979572 10.0083 0.555548 9.29824 0.219863C8.86528 0.00785256 8.2245 -0.0628181 8.034 0.0608547C7.63567 0.325869 7.46249 0.643886 7.54908 0.979572C7.70495 1.58027 7.80886 1.91596 7.89545 1.98663C7.98204 2.07496 8.17254 2.1103 8.44964 2.1103L9.40215 2.94068C9.62729 3.15269 10.0429 3.61205 10.6491 4.30108C9.47142 4.44243 8.6055 4.5131 8.034 4.5131Z"
+                      fill="currentColor" />
+                  </svg> Prev</button>
+                <button class="next-button" onclick={goToStep7}>Complete <svg width="1em" height="1em"
+                    viewBox="0 0 15 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M8.034 4.5131C7.84349 4.5131 7.44517 4.5131 6.80439 4.49543C6.18093 4.47776 5.69602 4.47776 5.36697 4.47776C4.95132 4.47776 4.27591 4.47776 3.35803 4.46009C2.44016 4.44243 1.86865 4.42476 1.6262 4.42476C0.916142 4.42476 0.483182 4.90178 0.500501 5.30814C0.535138 5.96184 0.708321 6.40353 1.00273 6.61554C1.45301 6.93356 2.31893 7.0749 3.61781 7.05723C3.8949 7.05723 4.34518 7.03957 4.96864 7.00423L6.49266 6.93356C8.64014 6.89823 10.1642 6.84522 11.0474 6.79222L10.3027 7.83461C9.86975 8.34697 9.24628 8.84166 8.43232 9.28335C7.72227 9.68971 7.47981 9.91939 7.32394 10.4141C7.20271 10.8204 7.30662 11.1738 7.60104 11.5095C7.79154 11.7392 8.15523 11.8805 8.67478 11.9688C8.96919 12.0395 9.38483 11.9865 9.38483 11.8452C9.38483 11.6508 9.47142 11.4918 9.64461 11.3858C9.80047 11.2975 10.2334 10.9618 10.9781 10.3787C11.7228 9.77805 12.329 9.26569 12.7966 8.824C13.1083 8.52365 13.4373 8.15263 13.7664 7.69327C14.0954 7.21624 14.3206 6.86289 14.4245 6.61554C14.4938 6.45653 14.5111 6.15619 14.4938 5.74983C14.4764 5.32581 14.4245 5.02546 14.3206 4.86645C14.234 4.74278 14.0088 4.53076 13.6105 4.24808C13.2122 3.94773 12.9351 3.71805 12.7792 3.55904C12.5714 3.34703 12.2597 2.97601 11.8267 2.46365L11.0474 1.52727C10.5798 0.979572 10.0083 0.555548 9.29824 0.219863C8.86528 0.00785256 8.2245 -0.0628181 8.034 0.0608547C7.63567 0.325869 7.46249 0.643886 7.54908 0.979572C7.70495 1.58027 7.80886 1.91596 7.89545 1.98663C7.98204 2.07496 8.17254 2.1103 8.44964 2.1103L9.40215 2.94068C9.62729 3.15269 10.0429 3.61205 10.6491 4.30108C9.47142 4.44243 8.6055 4.5131 8.034 4.5131Z"
+                      fill="currentColor" />
+                  </svg></button>
+              </div>
+            </div>
+          </div>
+        </template>
+        <template if:true={showStep7}>
+          <div class="tab-container">
+
+            <!-- Header -->
+            <div style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1.2rem;">Form Complete</div>
+
+            <!-- Thank you message -->
+            <div style="font-size: 16px; font-weight: 600; margin-bottom: 8px; color: #001F34;">
+              Thank you – we have received your request!
+            </div>
+
+            <p style="font-size: 14px; line-height: 1.5; margin-bottom: 20px;">
+              Sometimes there is more demand than available places, but we will do everything we can to make sure you
+              get a spot. You will hear from us again after the RSVP date when we hope to confirm your place!
+            </p>
+
+            <!-- Event Info Block -->
+            <div style="margin-bottom: 25px;">
+              <div style="font-size: 16px; font-weight: 700; margin-bottom: 8px;">Australia Zoo Day Trip</div>
+
+              <div style="display: flex; align-items: flex-start; margin-bottom: 20px;">
+                <!-- icon container -->
+                <div>
+                  <img src={calendarimg} style="height: 37px; width: 35px;" />
+                </div>
+
+                <!-- text container: stack its children vertically -->
+                <div style="display: flex; flex-direction: column; justify-content: center; margin-left: 8px;">
+                  <span
+                    style="font-weight: 100; font-family : 'Poppins SemiBold'; font-size: 18px; line-height: 1.2; margin-bottom: 5px; color: #001F34;">
+                    Date and time
+                  </span>
+                  <span style="font-size: 14px; color: #001F34; line-height: 1.5; font-weight:400;">
+                    {eventDetail.startDate}
+                  </span>
+                  <span style="font-size: 14px; color: #001F34; line-height: 1.5;font-weight:400;">
+                    {eventDetail.eventTime}
+                  </span>
+                  <span style="font-size: 14px; color: #001F34; line-height: 1.5; font-weight:400;">
+                    Event Lasts {eventDetail.EventDuration}
+                  </span>
+                </div>
+              </div>
+
+
+              <div style="display: flex; align-items: flex-start; margin-bottom: 20px;">
+                <!-- icon -->
+                <div>
+                  <img src={locationimg} alt="Location" style="height: 40px; width: 40px; margin-right: 7px;" />
+                </div>
+                <div style="
+					display: flex;
+					flex-direction: column;
+					justify-content: center;
+				">
+                  <span style="
+					font-weight: 100; font-family : 'Poppins SemiBold';
+					font-size: 20px;
+					margin-bottom: 8px;
+					color: #001F34;
+					">
+                    Location
+                  </span>
+                  <span style="
+					font-size: 16px;
+					font-weight: 500;
+					margin-bottom: 4px;
+					color: #001F34;
+					">
+                    {eventDetail.AccountName}
+                  </span>
+                  <span style="
+					font-size: 14px;
+					margin-bottom: 2px;
+					color: #001F34;
+					">
+                    {eventDetail.addStreet}
+                  </span>
+                  <span style="font-size: 14px; color: #001F34; line-height: 1.5; font-weight:400;">
+                    {eventDetail.addCity} {eventDetail.addState} {eventDetail.addPostalCode}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Button -->
+            <div style="text-align: center;">
+              <button
+                style="background-color: #FFD400; color: #001F34; font-weight: 600; border: none; padding: 12px 24px; border-radius: 24px; font-size: 16px; cursor: pointer;"
+                onclick={returnToEvents}>
+                Return to Events
+              </button>
+            </div>
+          </div>
+        </template>
+        <a class="exit-link" onclick={handleExit}>Exit Form</a>
+      </div>
+    </template>
+    <c-site-footer> </c-site-footer>
+  </div>
+</template>

@@ -1,0 +1,593 @@
+/* latin */
+/* @font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v30/KFOlCnqEu92Fr1MmEU9fBBc4.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face{
+font-family:segoe ui;
+font-style:normal;
+font-weight:400;
+src:local('Segoe UI'),url('https://fonts.cdnfonts.com/s/15051/Segoe UI.woff') format('woff');
+}
+
+
+
+@font-face{
+font-family:"segoe-ui-emoji-normal";
+src:url("https://www.dafontfree.net/data/46/s/63785/seguiemj.ttf") ,url("https://www.dafontfree.net/data/46/s/63785/seguiemj.ttf") ,url("https://www.dafontfree.net/data/46/s/63785/seguiemj.ttf");
+}
+
+@font-face{
+font-family:helvetica neue;
+font-style:normal;
+font-weight:500;
+src:local('Helvetica Neue'),url(https://fonts.cdnfonts.com/s/62895/HelveticaNeueMedium.woff) format('woff')}
+
+
+@font-face{
+font-family:arial;
+font-style:normal;
+font-weight:500;
+src:local('Arial'),url(https://fonts.cdnfonts.com/s/29105/ArialMdm.woff) format('woff');
+}
+
+
+
+
+
+@font-face {
+  font-family: 'Poppins Light';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://www.campquality.org.au/wp-content/themes/campquality/assets/dist/fonts/Poppins-Light.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Poppins SemiBold';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/poppins/v20/pxiByp8kv8JHgFVrLDz8Z1xlFQ.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Mr Orange';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://www.campquality.org.au/wp-content/themes/campquality/assets/dist/fonts/MrOrange.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+} */
+
+/* @font-face {
+    font-family: "Mr Orange";
+    src: url('/resource/CampQualityFonts/MrOrange.otf') ;
+}  */
+
+/* .hover-box:hover.border-left {
+  border-left: 10px solid red;
+} */
+.hover-box:hover{
+background-color: #fff8bf;}
+.accordion-section {
+    padding: 0;
+    text-decoration: none;
+        border: 0.05rem solid transparent;
+        /* border-bottom-color: rgba(0, 31, 52, .15); */
+        line-height: 1.33;
+        color: inherit;
+        display: block;
+}
+.active-tab-Mobile{
+  background-color: #fff8bf;
+  border-left: 5px solid #fbe781;
+  font-weight: bold;
+}
+
+.active-tab {
+  border-bottom: 3px solid #001f34; 
+}
+
+
+.dropdown-menu {
+  position: absolute;
+  background-color: white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  margin-top: 5px;
+  border-radius: 6px;
+  list-style: none;
+  z-index: 10;
+  min-width: 150px;
+  margin-left: 0 !important;
+}
+
+.dropdown-menu li {
+  padding: 0;
+  width: 100%;
+}
+
+/* Disable underline effect for all links inside accordion-wrapper */
+.accordion-wrapper a::after,
+.accordion-wrapper .dropdown-link::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Ensure no underline appears on hover */
+.accordion-wrapper a:hover::after,
+.accordion-wrapper .dropdown-link:hover::after {
+    opacity: 0 !important;
+}
+
+/* Maintain proper positioning and interaction */
+.accordion-wrapper a,
+.accordion-wrapper .dropdown-link {
+    position: relative;
+    cursor: pointer;
+}
+
+
+.dropdown-link {
+  padding: 8px 12px;
+  text-decoration: none;
+  display: block;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.dropdown-link:after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 3px;
+  background-color: #fefefe;
+  opacity: 0;
+  transition: opacity .3s;
+  transition-delay: .12s;
+}
+
+/* .dropdown-link:hover {
+  background-color: #f2f2f2;
+} */
+
+.dropdown-link:hover:after {
+  opacity: 1;
+}
+
+.accordion-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.icon-style {
+    margin-right: 0.5rem;
+}
+
+.icon-style {
+    fill: #001f34 !important;
+}
+
+lightning-icon.icon-style {
+    --slds-c-icon-color-foreground: #001f34;
+    --slds-c-icon-color-foreground-default: #001f34;
+}
+
+.label-style {
+    flex-grow: 1;
+}
+
+.chevron-icon {
+    transition: transform 0.3s ease;
+}
+
+.accordion-content {
+    padding: 0.5rem 0;
+    font-size: 0.9rem;
+}
+
+
+
+.font_orange{
+  font-family: Mr Orange;
+  font-size: 4rem;
+}
+
+.font_popinsLight{
+  font-family: Poppins Light;
+}
+
+.font_poppinsSemiBold{
+  font-family: Poppins SemiBold;
+
+}
+
+.font_popins{
+  font-family: Poppins,Roboto,Roboto,Helvetica Neue,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol;
+  font-weight: 500;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #001f34;
+    letter-spacing: .01em;
+}
+
+
+
+.nav-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 22px;
+  width: 22px;
+}
+
+.nav-toggle .bar {
+  height: 3px;
+  width: 100%;
+  background-color: black;
+  transition: all 100ms ease-in-out;
+}
+
+.chevron-icon {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.chevron-icon lightning-primitive-icon svg {
+    width: 0.5rem !important;
+    height: 0.5rem !important;
+}
+
+.nav-toggle:hover {
+  cursor: pointer;
+}
+
+.x:nth-of-type(1) {
+  transition: all 100ms ease-in-out;
+  transform: rotate(45deg);
+  transform-origin: top left;
+  width: 28px;
+}
+
+.x:nth-of-type(2) {
+  transition: all 100ms ease-in-out;
+  transform-origin: center;
+  width: 0;
+}
+
+.x:nth-of-type(3) {
+  transition: all 100ms ease-in-out;
+  transform: rotate(-45deg);
+  transform-origin: bottom left;
+  width: 28px;
+}
+
+.slds_customAnchor:hover{
+  text-decoration: none;
+}
+
+
+nav li a:after {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: #ffe600 ;
+    opacity: 0;
+    transition: opacity .3s;
+    transition-delay: .12s;
+}
+nav li a:hover:after{
+   /* border-bottom: 3px solid #F37130;
+  text-decoration: none;  */
+  opacity: 1;
+}
+.custom_color2 a :hover{
+  border-bottom: none;
+  text-decoration: none;
+}
+
+.custom_color2 {
+    font-weight: bold;
+}
+
+.logoSizing{
+	text-align: left;
+  /* padding-top: 20px; */
+  /* padding-bottom: 20px; */
+  margin-bottom: 15px;
+}
+  
+.custom_nav_mobile {
+		display: none;    
+  }
+
+ .custom_nav li a{
+    display: block;
+    position: relative;
+    font-weight: 400;
+    font-size: 15px;
+    color: #001f34;;
+    letter-spacing: .01em;
+    white-space: nowrap;
+  }
+  .custom_nav li{
+	   margin-right: 2.5rem;
+  }
+  .custom_nav li:last-child{
+	   margin-right: 0;
+  }
+  .custom_nav ul{
+    list-style-type: none;
+    -ms-flex-align: center;
+    align-items: center;
+    margin-bottom: 0;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    width: auto;
+    max-width: 75%;
+  }
+.custom_nav {
+  margin-top: 10px;
+  background-color: #ffffff;
+  border-top: 0.25px solid #e3dede;
+
+}
+.dropdown-content_User{
+    display: none;
+    background-color: #fff;
+    color: black;
+    width: auto;
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+}
+.show {
+    display: block;
+}
+.custom_right{
+    position: absolute;
+    right: 0;
+    overflow: hidden;
+    top: 0;
+    padding: 16px;
+}
+.right-align {
+  text-align:right;
+  padding:5px;
+ /* margin-right: 1.5vw; */
+}
+.slds-context-bar__item:hover {
+  background-color: transparent;
+}
+img {
+    width: 210px;
+    height: 55px;
+}
+
+/* .custom_padding{
+  padding: 10px;
+} */
+.slds-context-bar__item:not(.slds-no-hover):hover {
+  background-color: transparent;
+}
+.droplist {
+  width:100%;
+  right:0;
+  background-color:#fff;
+  margin-top: 16vw;
+}
+
+.customLiPadding{
+  padding: 1rem 0.7rem;
+}
+
+.index li {
+ z-index: 12;
+}
+.Header-position{
+    /* position: fixed; */
+    position: sticky;
+    width: 100%;
+    z-index: 10;
+    /* padding-bottom: 3px; */
+    /* margin-top: 10px; */
+    top:0;
+    background-color: white;
+
+}
+.mobile-nav{
+  display: none;
+}
+.desktop{
+    display: block;
+  }
+  .dropdown-button_User abbr{
+    background-color: #001f34;
+    color: #fff;
+  }
+.custom_color{
+  color: #001f34 !important;
+}
+.custom-icon{
+  fill: #001f34;
+  
+}
+
+.slds-icon.custom-icon {
+  fill: #001f34 !important;
+}
+
+lightning-icon.custom-icon {
+  --slds-c-icon-color-foreground: #001f34;
+  --slds-c-icon-color-foreground-default: #001f34;
+}
+.topBorder{
+  border: 0.05rem solid transparent;
+  /* border-bottom-color: rgba(0,31,52,.15); */
+  /* border-top-color: rgba(0,31,52,.15); */
+}
+@media (max-width: 1059px) {
+  .accordion-header{
+    padding: 1rem 2rem;
+  }
+
+   .social-icons {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+  .social-icons .icon-group {
+    margin-top: 4px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+	.custom_nav{
+		display: none;    
+   }
+
+   .font_popinsLight{
+  font-family: Poppins Light;
+}
+  .custom_nav_mobile {
+		display: block;
+    background-color: #fff;
+    width: 100%;    
+  }
+  .btn-dropdown{
+    border: none;
+    box-shadow: none;
+  }
+  .header-padding{
+    padding: 0 0.5rem;
+}
+  .desktop{
+    display: none;
+  }
+  img {
+    width: 200px;
+    height: 55px;
+    text-align: left;
+  }
+
+  .mobile{
+  padding: 0 2rem;
+  margin-right: 3px;
+  }
+.mobile li {
+  width: 100%;
+  text-align: right;
+  list-style: none;
+  margin-right: 40px;
+  /* margin-left: 20px;
+  margin-top: 3vw; */
+}
+  .custom_right{
+    display: block;
+    /* position: relative; */
+    /* padding-right: 16px; */
+    margin-right: 6px;
+    padding-top: 10px;
+  }
+  .mobile-nav{
+  display: inline-block;
+  position: none;
+  padding-left: 5px;
+  }
+  .right-align {
+  float: right;
+  /* margin-right: 3px; */
+  padding-top: 11px;
+  }
+  .mobile-logo{
+    display: block;
+    /* width: 250px; */
+    /* height: 0px; */
+    margin-top: 10px;
+    margin-left: 10px;
+  }
+  .dropdown-content_User{
+    position: fixed;
+    text-align: right;
+    right: 3px;
+    z-index: 1;
+  }
+  /* Mobile navigation item styling */
+  .mobile-header {
+    display: block;
+  }
+  .mobile-header a{
+    padding: 1.1rem 2rem; /* Base padding for all items */
+    text-decoration: none;
+    /* border: 0.05rem solid transparent; */
+    line-height: 1.33;
+    color: inherit;
+    display: block;
+   
+  }
+  .mobile-header a:hover{
+   border-left: 5px solid #fbe781;
+    font-weight: bold;
+    }
+  /* Indentation for all sub-items (Your Account & Resources dropdown) */
+  /* This targets the inner content of sub-items to push them to the right */
+  .mobile-header.account-item > a > .slds-grid,
+  .accordion-content .mobile-header.account-item > a > .slds-truncate {
+    padding-left: 2rem;
+  }
+
+    .Header-position{ 
+      position: sticky;
+      padding: 5px;
+    }
+
+    .droplist {
+  width:100%;
+  right:0;
+  background-color:#fff;
+  margin-top: 14vw;
+}
+ 
+}
+
+@media (min-width : 1060px) {
+ .custom_nav{
+  padding: 10px 45px 10px 45px !important;
+ }
+ .img{
+  padding-left: 40px !important;
+ }
+ .desktop{
+    padding-top: 10px;
+    padding-left: 40px !important;
+ }
+}
+@media (max-width: 480px){
+     .droplist {
+  width:100%;
+  right:0;
+  background-color:#fff;
+  margin-top: 18vw;
+}
+
+ 
+}

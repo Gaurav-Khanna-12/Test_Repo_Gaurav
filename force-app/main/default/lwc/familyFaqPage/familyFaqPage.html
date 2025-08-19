@@ -1,0 +1,21 @@
+<template>
+		<div class="head">
+			<div class="header font_orange">
+			 <div class="media-query-dekstop">
+                <span class="custom-class" onclick={OpenHome}>Home</span>
+				<span class="space-class">></span>
+                <span>Resources</span>
+                <span class="space-class">></span>
+				<span class="custom-class" onclick={OpenFAQ}>FAQs</span>
+   			</div>
+				<h1 class="dynamic-padding">{label.faq}</h1>
+			</div>
+			<!-- <img src={headerblueImg} class="headerImg" > -->
+		</div>
+
+
+		<div class="update-box">
+			<lightning-formatted-rich-text value= {faqContent}></lightning-formatted-rich-text>
+		</div>
+   <c-site-footer> </c-site-footer>
+</template>

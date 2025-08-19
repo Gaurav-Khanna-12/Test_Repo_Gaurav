@@ -1,0 +1,639 @@
+<template>
+  <div if:true={waitForRes} class="exampleHolder">
+    <lightning-spinner alternative-text="Loading" size="large" variant="brand"></lightning-spinner>
+  </div>
+  <!-- Header Section -->
+  <div class="head">
+    <div class="header font_orange">
+      <div class="media-query-dekstop">
+        <span class="custom-class" onclick={OpenHome}>Home</span>
+        <span class="space-class">></span>
+        <span class="custom-class" onclick={OpenGateway} style="text-decoration: underline;">My Family Profile</span>
+      </div>
+      <h1 class="dynamic-padding">{label.myfamilyproHeading}</h1>
+    </div>
+  </div>
+  <!-- Navigation -->
+  <nav class="custom_nav font_popins" role="navigation" style="border-bottom: 1px solid #e3e3e3;">
+    <ul class="slds-grid">
+      <li>
+        <a onclick={handleTabClick} data-tab="details" class="slds_customAnchor header-padding">
+          <span title="Details" style="color: #001F34; font-weight: 600;">Details</span>
+        </a>
+      </li>
+      <li>
+        <a onclick={handleTabClick} data-tab="family" class="slds_customAnchor header-padding">
+          <span title="Family Members" style="color: #001F34; font-weight: 600;">Family Members</span>
+        </a>
+      </li>
+      <li>
+        <a onclick={handleTabClick} data-tab="preferences" class="slds_customAnchor header-padding">
+          <span title="Preferences" style="color: #001F34; font-weight: 600;">Preferences</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <div style="background-color: #FAFAF8; padding: 30px">
+    <div class="tab-container">
+      <!-- Details Tab Section -->
+      <template if:true={isDetailsTab}>
+        <div class="form-section" role="listitem">
+          <h2 class="custom-h">Personal Details</h2>
+          <span class="badge-date">Last Updated {familyData.lastUpdatedDate}</span>
+          <template if:true={isAlertVisible}>
+            <div class={alertClass}>
+              <lightning-icon icon-name={alertIconName} title={alertType} size="small"
+                class="slds-m-right_small custom-icon-color">
+              </lightning-icon>
+              {alertMessage}
+            </div>
+          </template>
+
+          <div class="input-wrapper">
+            <template if:true={showMobileError}>
+              <span class="custom-error">Please correct the erros below</span>
+            </template>
+            <!-- Custom Label with Required Asterisk and Action Icon -->
+            <div class="input-label">
+              <span class="custom-label">
+                <abbr class="required" title="required">*</abbr> Email
+              </span>
+              <!-- Undo button (appears when field is edited) -->
+              <template if:true={isEmailEdited}>
+                <template if:true={familyData.email}>
+                  <img src={refreshIconUrl} class="curved-refresh-icon" alt="Undo" onclick={clearEmail}>
+                </template>
+              </template>
+            </div>
+
+            <!-- Input Field with Label Hidden -->
+            <lightning-input type="email" name="email" value={familyData.email} onchange={changeDeatilsHandler}
+              variant="label-hidden" class={emailInputClass}>
+            </lightning-input>
+
+            <!-- Custom Error Message -->
+            <template if:true={showEmailError}>
+              <div class="custom-error">
+                <lightning-icon icon-name="utility:warning" size="xx-small" class="error-icon" alternative-text="Error">
+                </lightning-icon>
+                <span>Please enter a valid email address</span>
+              </div>
+            </template>
+          </div>
+          <div class="input-wrapper">
+            <!-- Custom Label with Required Asterisk and Action Icon -->
+            <div class="input-label">
+              <span class="custom-label">
+                <abbr class="required" title="required">*</abbr> Mobile
+              </span>
+              <!-- Undo button (appears when field is edited) -->
+              <template if:true={isMobileDirty}>
+                <template if:true={familyData.mobilePhone}>
+                  <img src={refreshIconUrl} class="curved-refresh-icon" alt="Undo" onclick={clearMobile}>
+                </template>
+              </template>
+            </div>
+            <div class={mobileInputClass}>
+              <lightning-input type="tel" name="mobile" value={familyData.mobilePhone} onchange={changeDeatilsHandler}
+                variant="label-hidden">
+              </lightning-input>
+            </div>
+            <template if:true={showMobileError}>
+              <div class="custom-error">
+                <lightning-icon icon-name="utility:warning" size="xx-small" alternative-text="Error" class="error-icon">
+                </lightning-icon>
+                <span>Please enter a valid mobile number</span>
+              </div>
+            </template>
+          </div>
+          <div class="input-wrapper">
+            <!-- Custom Label with Required Asterisk and Action Icon -->
+            <div class="input-label">
+              <span class="custom-label">
+                <abbr class="required" title="required">*</abbr> Landline Phone
+              </span>
+              <!-- Undo button (appears when field is edited) -->
+              <template if:true={isPhoneDirty}>
+                <template if:true={familyData.phone}>
+                  <img src={refreshIconUrl} class="curved-refresh-icon" alt="Undo" onclick={clearPhone}>
+                </template>
+              </template>
+            </div>
+            <lightning-input type="tel" name="phone" value={familyData.phone} variant="label-hidden"
+              onchange={changeDeatilsHandler} class={phoneInputClass}>
+            </lightning-input>
+            <template if:true={showPhoneError}>
+              <div class="custom-error">
+                <lightning-icon icon-name="utility:warning" size="xx-small" alternative-text="Error" class="error-icon">
+                </lightning-icon>
+                <span>Please enter a valid phone number</span>
+              </div>
+            </template>
+          </div>
+          <!-- Combobox for Language Spoken at Home -->
+          <div class="input-wrapper">
+            <div class="input-label">
+              <span class="custom-label">Is a language other than English spoken at home?</span>
+              <!-- Undo button (appears when field is edited) -->
+              <!-- <template if:true={isLanguageEdited}>
+                <template if:true={familyData.language}>
+                  <img src={refreshIconUrl} class="curved-refresh-icon" alt="Undo" onclick={clearLanguage}>
+                </template>
+              </template> -->
+            </div>
+            <lightning-combobox value={familyData.language} name="language" options={languageOptions}
+              onchange={changeDeatilsHandler} variant="label-hidden"></lightning-combobox>
+              <template if:true={showLanguageDualListbox}>
+                <lightning-dual-listbox name="languageDualListbox" source-label="Available" selected-label="Selected" options={picklistOptions}
+                  onchange={handleLanguageAtHomeChange} value={selectedLanguages}></lightning-dual-listbox>
+              </template>
+          </div>  
+
+          <!-- Radio buttons for Indigenous Identity -->
+          <div class="input-wrapper">
+            <div class="input-label">
+              <span class="custom-label radio-label">Do you identify as Aboriginal or Torres Strait Islander?</span>
+              <!-- Undo button (appears when field is edited) -->
+            </div>
+            <div class="custom-radio-group">
+              <label class="custom-radio ">
+                <input type="radio" name="indigenousId" value="yes" checked={isYesChecked}
+                  onchange={handleRadioChange} />
+                <span>Yes</span>
+              </label>
+              <label class="custom-radio custom-radio-no" style="margin-left: 10px;">
+                <input type="radio" name="indigenousId" value="no" checked={isNoChecked} onchange={handleRadioChange} />
+                <span>No</span>
+              </label>
+            </div>
+          </div>
+          <h3 class="custom-h">Address</h3>
+          <div class="input-wrapper">
+            <div class="input-label">
+              <span class="custom-label">
+                <abbr class="required" title="required">*</abbr> Street Address
+              </span>
+              <!-- Undo button (appears when field is edited) -->
+              <template if:true={isStreetEdited}>
+                <template if:true={familyData.street}>
+                  <img src={refreshIconUrl} class="curved-refresh-icon" alt="Undo" onclick={clearStreet}>
+                </template>
+              </template>
+            </div>
+            <lightning-input type="text" value={familyData.street} name="address" onchange={changeDeatilsHandler}
+              data-id="disable" required variant="label-hidden" maxlength="255"></lightning-input>
+          </div>
+          <div class="input-wrapper">
+            <div class="input-label">
+              <span class="custom-label">
+                <abbr class="required" title="required">*</abbr> Suburb
+              </span>
+              <!-- Undo button (appears when field is edited) -->
+              <template if:true={isSuburbEdited}>
+                <template if:true={familyData.city}>
+                  <img src={refreshIconUrl} class="curved-refresh-icon" alt="Undo" onclick={clearSuburb}>
+                </template>
+              </template>
+            </div>
+            <lightning-input type="text" value={familyData.city} name="suburb" onchange={changeDeatilsHandler}
+              data-id="disable" required variant="label-hidden" maxlength="255"></lightning-input>
+          </div>
+          <div class="input-wrapper">
+            <div class="input-label">
+              <span class="custom-label">
+                <abbr class="required" title="required">*</abbr> State
+              </span>
+              <!-- Undo button (appears when field is edited) -->
+              <template if:true={isStateEdited}>
+                <template if:true={familyData.state}>
+                  <img src={refreshIconUrl} class="curved-refresh-icon" alt="Undo" onclick={clearState}>
+                </template>
+              </template>
+            </div>
+            <lightning-combobox options={stateOptions} value={familyData.state} name="state"
+              onchange={changeDeatilsHandler} required variant="label-hidden"></lightning-combobox>
+          </div>
+          <div class="input-wrapper">
+            <div class="input-label">
+              <span class="custom-label">
+                <abbr class="required" title="required">*</abbr> Postcode
+              </span>
+              <!-- Undo button (appears when field is edited) -->
+              <template if:true={isPostcodeEdited}>
+                <template if:true={familyData.postalCode}>
+                  <img src={refreshIconUrl} class="curved-refresh-icon" alt="Undo" onclick={clearPostcode}>
+                </template>
+              </template>
+            </div>
+            <lightning-input type="text" value={familyData.postalCode} name="postCode" onchange={changeDeatilsHandler}
+              data-id="disable" required variant="label-hidden" maxlength="4" minlength="4"
+              message-when-too-short="Enter a valid Postcode"
+              message-when-too-long="Enter a valid Postcode"></lightning-input>
+          </div>
+          <!-- Save Button - Always visible, enabled/disabled based on validation -->
+          <div class="save-btn slds-align--absolute-center">
+            <button class={saveButtonClass} onclick={handleSave} disabled={detailFlag}>Save Changes</button>
+          </div>
+        </div>
+      </template>
+      <!-- Family Members Tab -->
+     <template if:true={isFamilyTab}>
+        <div class="form-section">
+          <h2 class="custom-h">Family Members</h2>
+          <!-- Family Members List -->
+          <div class="family-members-container">
+            <!-- Always try to show real family members first -->
+            <template if:true={familyData.contactList}>
+              <template if:true={contactListLength}>
+                <template for:each={familyData.contactList} for:item="member" for:index="index">
+                  <div key={member.Id} class="family-member-card" data-member-id={member.Id}>
+                    <div class="family-member-header" onclick={toggleMemberFromList} data-id={member.Id}>
+                      <span class="family-member-arrow">&gt;</span>
+                      <span class="family-member-name">{member.Name}</span>
+                    </div>
+                    <template if:true={member.isExpanded}>
+                      <div class="family-member-expanded" onclick={preventBubbling}
+                        style="background-color: white !important;">
+                        <!-- Alert/Notification Section -->
+                        <template if:true={isAlertVisible}>
+                          <div class={alertClass}>
+                            <lightning-icon icon-name={alertIconName} title={alertType} size="small"
+                              class="slds-m-right_small custom-icon-color">
+                            </lightning-icon>
+                            {alertMessage}
+                          </div>
+                        </template>
+                        <span class="badge-date">Last Updated {familyData.lastUpdatedDate}</span>
+                        <!-- Profile Image Upload Section -->
+                        <div class="profile-image-section">
+                          <div class="upload-profile-image" data-member-id={member.Id}>
+                            <div class="drop-area" ondragover={handleDragOver} ondragleave={handleDragLeave}
+                              ondrop={handleDrop}>
+                                <label for={member.Id} class="drop-label">
+                                  <div class="imageuploadbtn">
+                                    <p><span>
+                                        <svg width="13" height="14" viewBox="0 0 13 14" fill="none"
+                                          style="margin-right:.5rem;" xmlns="http://www.w3.org/2000/svg">
+                                          <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M12.5573 8.09621H11.7496C11.5342 8.09621 11.3458 8.31161 11.3458 8.50008V11.1926C11.3458 11.408 11.1573 11.5964 10.9419 11.5964H2.05732C1.84193 11.5964 1.65347 11.408 1.65347 11.1926V8.50008C1.65347 8.31161 1.46501 8.09621 1.24962 8.09621H0.441932C0.226547 8.09621 0.0380859 8.31161 0.0380859 8.50008V12.1349C0.0380859 12.7273 0.522701 13.2119 1.11501 13.2119H11.8842C12.4765 13.2119 12.9612 12.7273 12.9612 12.1349V8.50008C12.9612 8.31161 12.7727 8.09621 12.5573 8.09621ZM6.7689 0.396552C6.60736 0.235003 6.36505 0.235003 6.20351 0.396552L2.56889 4.0314C2.40736 4.19295 2.40736 4.43528 2.56889 4.59683L3.13428 5.16225C3.29582 5.3238 3.53813 5.3238 3.69966 5.16225L5.20736 3.65446C5.3689 3.49291 5.69197 3.60061 5.69197 3.84293V9.55099C5.69197 9.76639 5.85351 9.95487 6.0689 9.95487H6.87659C7.09197 9.95487 7.30736 9.73947 7.30736 9.55099V3.86986C7.30736 3.62753 7.57659 3.51983 7.76505 3.68138L9.27274 5.18917C9.43428 5.35072 9.67659 5.35072 9.83813 5.18917L10.4035 4.62375C10.5651 4.4622 10.5651 4.21988 10.4035 4.05833L6.7689 0.396552Z"
+                                            fill="#001F34" />
+                                        </svg>
+                                      </span>Change Profile Image</p>
+                                  </div>
+                                </label>
+                                <input type="file" id={member.Id} accept="image/*" onchange={handleFileChange}
+                                  data-member-id={member.Id} class="file-input" style="display:none;" />
+                                <div class="preview-container">
+                                  <div class="preview-image">
+                                    <img alt="profileImage" class="previewimg" src={member.previewUrl} loading="lazy">
+                                  </div>
+                                </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="member-form-section">
+                          <div class="form-field">
+                            <label class="field-label">Preferred First Name</label>
+                            <div class="input-container">
+                              <input type="text" class="custom-input" value={member.Preferred_First_Name__c}
+                                onchange={handleMemberFieldChange} data-member-id={member.Id}
+                                data-field="preferredName" />
+                            </div>
+                          </div>
+                          <div class="form-field input-wrapper">
+                            <div>
+                              <lightning-input type="date" label="Birthdate" value={member.Birthdate}
+                                onchange={handleMemberFieldChange} data-member-id={member.Id} data-field="birthdate"
+                                required="true">
+                              </lightning-input>
+                            </div>
+                          </div>
+                          <div class="form-field input-wrapper">
+                            <div>
+                              <label class="field-label">
+                                T-shirt Size <lightning-helptext content="Select the appropriate size"
+                                  icon-name="utility:info" class="field-info-icon custom-icon-color"
+                                  style="color: #001F34;" onclick={openModal2}></lightning-helptext>
+                              </label>
+                              <template if:true={showModal2}>
+                                <section class="modal-overlay">
+                                  <div class="modal">
+                                    <span class="close-icon" onclick={closeModal2}>✕</span>
+                                    <span class="modal-title">T-shirt Size Guide</span>
+                                    <img src={sizeGuideImage} alt="T-shirt Size Guide" class="modal-image" />
+                                  </div>
+                                </section>
+                              </template>
+                              <div class="input-container">
+                                <select class="custom-select" onchange={handleMemberFieldChange}
+                                  data-member-id={member.Id} data-field="shirtSize" value={member.Shirt_Size__c}>
+                                  <option value="">Select an Option</option>
+                                  <template for:each={shirtSizeOptions} for:item="option">
+                                    <option key={option.value} value={option.value}>
+                                      {option.label}
+                                    </option>
+                                  </template>
+                                </select>
+                                <div class="select-arrow">
+                                  <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
+                                    <path d="M1 1L6 6L11 1" stroke="#666" stroke-width="2" stroke-linecap="round"
+                                      stroke-linejoin="round" />
+                                  </svg>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <!-- Dietary and Additional Care Requirements -->
+                        <div class="care-requirements-section">
+                          <h3 class="section-title">Dietary and Additional Care Requirements</h3>
+                          <!-- Food Allergies Question -->
+                          <div class="question-group">
+                            <label class="question-label"><abbr class="required" title="required">*</abbr>Does
+                              {member.Name} have any food allergies or dietary requirements?</label>
+                            <div class="radio-group">
+                              <label class="radio-option">
+                                <input type="radio" name={member.foodAllergiesGroupName} value="yes"
+                                  onchange={handleCareRadioChange} data-member-id={member.Id}
+                                  data-field="foodAllergies" />
+                                <span class="radio-button"></span>
+                                <span class="radio-text">Yes</span>
+                              </label>
+                              <label class="radio-option">
+                                <input type="radio" name={member.foodAllergiesGroupName} value="no"
+                                  onchange={handleCareRadioChange} data-member-id={member.Id} data-field="foodAllergies"
+                                  checked />
+                                <span class="radio-button"></span>
+                                <span class="radio-text">No</span>
+                              </label>
+                            </div>
+                            <!-- Food allergy pills container (only show if there are allergies) -->
+                            <!-- <template if:true={member.hasFoodAllergies}> -->
+                                <template if:true={member.needList.length}>
+                                  <div class="allergy-pills-container">
+                                    <template for:each={member.needList} for:item="allergy"
+                                      for:index="allergyIndex">
+                                      <span key={allergy.id} class="allergy-pill">
+                                        🛈 {allergy.specNeedDescription}
+                                        <button class="pill-remove" onclick={removeFoodAllergy}
+                                          data-member-id={member.Id} data-allergy-id={allergy.id}>×</button>
+                                      </span>
+                                    </template>
+                                  </div>
+                              <!-- </template> -->
+                              <!-- Add button (always show when Yes is selected) -->
+                              <button class="add-btn" onclick={openAllergyModal} data-member-id={member.Id}
+                                data-allergy-type="food">
+                                <span class="add-icon">+</span> Add
+                              </button>
+                            </template>
+                          </div>
+                          <!-- Non-Food Allergies Question -->
+                          <div class="question-group">
+                            <label class="question-label"><abbr class="required" title="required">*</abbr>Does
+                              {member.Name} have any non-food related allergies?</label>
+                            <div class="radio-group">
+                              <label class="radio-option">
+                                <input type="radio" name={member.nonFoodAllergiesGroupName} value="yes"
+                                  onchange={handleCareRadioChange} data-member-id={member.Id}
+                                  data-field="nonFoodAllergies" />
+                                <span class="radio-button"></span>
+                                <span class="radio-text">Yes</span>
+                              </label>
+                              <label class="radio-option">
+                                <input type="radio" name={member.nonFoodAllergiesGroupName} value="no"
+                                  onchange={handleCareRadioChange} data-member-id={member.Id}
+                                  data-field="nonFoodAllergies" checked />
+                                <span class="radio-button"></span>
+                                <span class="radio-text">No</span>
+                              </label>
+                            </div>
+                            <!-- Non-food allergy pills container (only show if there are allergies) -->
+                            <!-- <template if:true={member.hasNonFoodAllergies}>
+                              <template if:true={member.nonFoodAllergies}>
+                                <template if:true={member.dietList.length}> -->
+                                  <div class="allergy-pills-container">
+                                    <template for:each={member.dietList} for:item="allergy"
+                                      for:index="allergyIndex">
+                                      <span key={allergy.id} class="allergy-pill">
+                                        🛈 {allergy.dietDescription}
+                                        <button class="pill-remove" onclick={removeNonFoodAllergy}
+                                          data-member-id={member.Id} data-allergy-id={allergy.id}>×</button>
+                                      </span>
+                                    </template>
+                                  </div>
+                                <!-- </template>
+                              </template> -->
+                              <!-- Add button (always show when Yes is selected) -->
+                              <button class="add-btn" onclick={openAllergyModal} data-member-id={member.Id}
+                                data-allergy-type="nonfood">
+                                <span class="add-icon">+</span> Add
+                              </button>
+                            <!-- </template> -->
+                          </div>
+                          <!-- Health and Additional Care Question -->
+                          <div class="question-group">
+                            <label class="question-label"><abbr class="required" title="required">*</abbr>Does
+                              {member.Name} have any health and additional care requirements?</label>
+                            <div class="radio-group">
+                              <label class="radio-option">
+                                <input type="radio" name={member.healthCareGroupName} value="yes"
+                                  onchange={handleCareRadioChange} data-member-id={member.Id} data-field="healthCare" />
+                                <span class="radio-button"></span>
+                                <span class="radio-text">Yes</span>
+                              </label>
+                              <label class="radio-option">
+                                <input type="radio" name={member.healthCareGroupName} value="no"
+                                  onchange={handleCareRadioChange} data-member-id={member.Id} data-field="healthCare"
+                                  checked />
+                                <span class="radio-button"></span>
+                                <span class="radio-text">No</span>
+                              </label>
+                            </div>
+                          </div>
+                                <div class="allergy-pills-container">
+                                  <template for:each={member.adList} for:item="allergy" for:index="allergyIndex">
+                                    <span key={allergy.id} class="allergy-pill">
+                                      🛈 {allergy.additionalDescription}
+                                      <button class="pill-remove" onclick={removeNonFoodAllergy}
+                                        data-member-id={member.Id} data-allergy-id={allergy.id}>×</button>
+                                    </span>
+                                  </template>
+                                </div>
+                            <!-- Add button (always show when Yes is selected) -->
+                            <button class="add-btn" onclick={openAllergyModal} data-member-id={member.Id}
+                              data-allergy-type="nonfood">
+                              <span class="add-icon">+</span> Add
+                            </button>
+                        </div>
+                        <!-- Save Button -->
+                        <div class="member-save-section">
+                          <button class="save-changes-btn" onclick={saveMemberChanges} data-member-id={member.Id}
+                            disabled={member.disable}>
+                            Save Changes
+                          </button>
+                        </div>
+                      </div>
+                    </template>
+                  </div>
+                </template>
+          <!-- </div>
+        </div> -->
+      </template>
+</template>
+<!-- Fallback to sample data if no real data -->
+<template if:false={contactListLength}>
+  <div class="no-data-message">
+    No family members found.
+  </div>
+</template>
+</div>
+</div>
+</template>
+<!-- Preferences Tab -->
+<template if:true={isPreferencesTab}>
+  <div class="form-section">
+    <h2 class="custom-h">Preferences</h2>
+    <span class="badge-date">Last updated {familyData.lastUpdatedDate}</span>
+    <template if:true={isAlertVisible}>
+      <div class={alertClass}>
+        <lightning-icon icon-name={alertIconName} title={alertType} size="small"
+          class="slds-m-right_small custom-icon-color">
+        </lightning-icon>
+        {alertMessage}
+      </div>
+    </template>
+    <!-- Photo/Video Permissions Section -->
+    <div class="preferences-section">
+      <h3 class="section-title">Photo/Video Permissions</h3>
+
+      <!-- First Permission Question -->
+      <div class="permission-group">
+          <div class="permission-question" style="display: flex; justify-content: space-between;">
+            <div>
+          <span class="required-asterisk">*</span>
+          </div>
+          <div> Do you give permission for Camp Quality to use photos and videos 
+          of your family externally for up to 3 years to help promote or fundraise for Camp Quality?
+          </div>
+          </div>
+
+        <div class="radio-group">
+          <input type="radio" id="photoVideo1_yes" name="photoVideoPermission1" value="true" checked={publicSharingYes}
+            onchange={handlePhotoVideoPermission1}>
+          <label for="photoVideo1_yes" class="radio-label">Yes</label>
+
+          <input type="radio" id="photoVideo1_no" name="photoVideoPermission1" value="false" checked={publicSharingNo}
+            onchange={handlePhotoVideoPermission1} class="radio-input">
+          <label for="photoVideo1_no" class="radio-label">No</label>
+        </div>
+      </div>
+
+      <!-- Second Permission Question -->
+      <div class="permission-group">
+       <div class="permission-question" style="display: flex; justify-content: space-between;">
+          <div>
+            <span style="color: red; font-weight: bold;">*</span>
+          </div>
+          <div>
+            Do you give permission for Camp Quality to use photos and videos of your family externally for up to 3 years to help promote or fundraise for Camp Quality?
+          </div>
+        </div>
+        <div class="radio-group">
+          <input type="radio" id="photoVideo2_yes" name="photoVideoPermission2" value="true"
+            checked={videoPublicSharingYes} onchange={handlePhotoVideoPermission2} style="margin-right: 10px;">
+          <label for="photoVideo2_yes" class="radio-label" style="margin-right: 5px;">Yes</label>
+
+          <input type="radio" id="photoVideo2_no" name="photoVideoPermission2" value="false"
+            checked={videoPublicSharingNo} onchange={handlePhotoVideoPermission2} class="radio-input">
+          <label for="photoVideo2_no" class="radio-label" style="margin-right: 5px;">No</label>
+        </div>
+
+        <div class="permission-note">
+          🛈These may appear on social media websites, print and other media, and may also be used by Camp Quality's
+          supporters.
+        </div>
+        <p class="privacy-link">
+          For more information about how photos and videos are used, please see our <a
+            href="https://www.campquality.org.au/privacy-policy/" target="_blank">Privacy Policy</a>.
+        </p>
+      </div>
+    </div>
+    <!-- Preferred Event Locations Section -->
+    <div class="preferences-section">
+      <h3 class="section-title" style="margin-bottom: 0px;">Preferred Event Locations</h3>
+      <p class="section-description" style="margin-bottom: 0px;">
+        Selecting your preferred event locations means we can tailor our offerings more accurately to you and your
+        family.
+      </p>
+
+      <div class="checkbox-grid">
+        <template for:each={preferredEventOptions} for:item="location">
+          <div key={location.value} class="checkbox-item">
+            <input type="checkbox" id={location.elementId} value={location.value} checked={location.selected}
+              onchange={handlePreferredLocationChange}>
+            <label for={location.elementId} class="checkbox-label">{location.label}</label>
+          </div>
+        </template>
+      </div>
+    </div>
+
+    <!-- Family Interests Section -->
+    <div class="preferences-section">
+      <h3 class="section-title">Family Interests</h3>
+      <div class="checkbox-grid">
+        <template for:each={familyInterestOptions} for:item="interest">
+          <div key={interest.value} class="checkbox-item">
+            <input type="checkbox" id={interest.elementId} value={interest.value} checked={interest.selected}
+              onchange={handleFamilyInterestChange}>
+            <label for={interest.elementId} class="checkbox-label">{interest.label}</label>
+          </div>
+        </template>
+      </div>
+    </div>
+    <!-- Save Button -->
+    <div class="save-button-container">
+      <button class="save-changes-btn" onclick={saveFamilyPreferences} disabled={permissionflag}>
+        Save Changes
+      </button>
+    </div>
+  </div>
+</template>
+</div>
+<!-- Allergy Modal -->
+<template if:true={showModal}>
+  <div class="modal-backdrop" onclick={closeModal}>
+    <div class="modal-container" onclick={stopPropagation}>
+      <div class="modal-header">
+        <h2 class="modal-title">{modalTitle}</h2>
+        <button class="modal-close-btn" onclick={closeModal}>×</button>
+      </div>
+      <div class="modal-body">
+        <div class="input-wrapper">
+          <label for="allergyName" class="modal-label">
+            <abbr class="required" title="required">*</abbr> {modalFieldLabel}
+          </label>
+          <input type="text" id="allergyName" class="modal-input" placeholder={modalPlaceholder} value={newAllergyName}
+            onchange={handleAllergyNameChange} maxlength="100" />
+        </div>
+        <div class="input-wrapper">
+          <label for="allergyComments" class="modal-label">Additional Comments</label>
+          <textarea id="allergyComments" class="modal-textarea"
+            placeholder="Any additional details or special requirements..." value={newAllergyComments}
+            onchange={handleAllergyCommentsChange} rows="3" maxlength="500"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-btn modal-cancel-btn" onclick={closeModal}>
+          Cancel
+        </button>
+        <button class="modal-btn modal-add-btn" onclick={addNewAllergy} disabled={isAddButtonDisabled}>
+          Add {modalType}
+        </button>
+      </div>
+    </div>
+  </div>
+</template>
+</div>
+<c-site-footer></c-site-footer>
+</template>
